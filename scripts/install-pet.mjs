@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { projectRoot, projectEnvironment, requireSupportedNode } from './project-env.mjs';
 import { patchPetStorage } from './patch-pet-storage.mjs';
+import { patchPetChat } from './patch-pet-chat.mjs';
 
 async function run(args) {
   const child = spawn(process.execPath, args, { cwd: projectRoot, env: projectEnvironment(), stdio: 'inherit', windowsHide: true });
@@ -26,6 +27,7 @@ try {
   await run([cli, 'plugin', '--profile', 'web', 'add', 'dsh-pet@0.3.8', '--save-exact',
     '--store-dir', join(projectRoot, '.cache/pnpm-store'), '--cache-dir', join(projectRoot, '.cache/pnpm')]);
   patchPetStorage();
+  patchPetChat();
   const petHome = join(projectRoot, '.dsh/dsh-pet');
   mkdirSync(petHome, { recursive: true });
   const config = join(petHome, 'main-config.jsonc');

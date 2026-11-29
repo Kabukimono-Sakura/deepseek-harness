@@ -8,6 +8,9 @@ import {projectRoot,projectEnvironment} from './project-env.mjs';
 import {isExpectedProcess} from './process-identity.mjs';
 import {randomUUID} from 'node:crypto';
 import {checkAccount} from './qq-account-guard.mjs';
+import {accountCommand} from './bilibili-account.mjs';
+import {DesktopClient,desktopEnabled as usesDesktopHost} from './desktop-client.mjs';
+import {homedir} from 'node:os';
 const exec=promisify(execFile);
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const local=name=>join(projectRoot,name);
@@ -60,7 +63,19 @@ async function ensureNapcat(){
   catch{throw new Error('NapCat 未能启动，请查看 tmp 中的 NapCat 日志。');}
   if(!await until(()=>portOpen(6099),25000))throw new Error('NapCat 仍在启动，请稍后重试。');
 }
+async function ensureDesktopHost(){
+  if(usesDesktopHost()){
+    const desktop=new DesktopClient();
+    if(!await desktop.request('/health').catch(()=>null)){
+      const executable=json('config/local.json')?.desktop?.executable??join(process.env.LOCALAPPDATA,'Programs/DeepSeek Harness/DeepSeek Harness.exe');
+      if(!existsSync(executable))throw new Error('找不到 DeepSeek Harness Desktop，请检查 desktop.executable 配置。');
+      const processHandle=spawn(executable,[],{cwd:projectRoot,env:{...process.env,DSH_HOME:join(homedir(),'.dsh')},detached:true,windowsHide:true,stdio:'ignore'});processHandle.on('error',()=>{});processHandle.unref();
+      if(!await until(()=>desktop.request('/health').catch(()=>null),45000))throw new Error('Desktop 桥接未就绪，请打开 Desktop 检查插件状态。');
+    }
+  }
+}
 async function qqStart(){
+  await ensureDesktopHost();
   await ensureNapcat();
   const lock=json('data/qq-bridge.lock.json');
   if(!lock||!alive(lock.pid)||await isExpectedProcess(lock.pid,process.execPath,'scripts/qq.mjs')===false){
@@ -77,9 +92,10 @@ async function qqStop(){
   return 'QQ 聊天已停用，登录状态保留。';
 }
 async function petStart(){
+  await ensureDesktopHost();
   if(!await portOpen(3847)){
     const pid=launch('scripts/dsh.mjs',['web','--no-open','--host','127.0.0.1','--port','3847'],'pet');writeFileSync(local('tmp/pet-host.pid'),String(pid));
-    if(!await until(async()=>Boolean(await petRequest('config').catch(()=>null)),45000))throw new Error('桌宠还未启动成功，请查看桌宠日志。');
+    if(!await until(async()=>Boolean(await petRequest('config').catch(()=>null)),120000))throw new Error('桌宠还未启动成功，请查看桌宠日志。');
   }
   const config=await petRequest('pet-display',{id:'main',display:'desktop'});
   if(!desktopEnabled(config))throw new Error('桌宠没有切换到桌面显示。');
@@ -109,7 +125,8 @@ async function login(){
   },10000))throw new Error('扫码页面未准备好，请稍后重试。');
   return {message:'已打开实时扫码页，使用 Agent QQ 扫码并在手机确认。',url:json('tmp/qq-login-viewer.json').url};
 }
-export async function command(action){
+export async function command(action,confirmed){
+  if(action.startsWith('bili-')) return accountCommand(action,confirmed);
   switch(action){
     case 'status':return {ok:true,...await status()};
     case 'greet':return {ok:true,message:await greet()};
@@ -124,6 +141,10 @@ export async function command(action){
   }
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  try{console.log(JSON.stringify(await command(process.argv[2]??'status')));}
+  try{
+    const action=process.argv[2]??'status';
+    const input=action==='bili-callback'?readFileSync(0,'utf8').trim():process.argv[3];
+    console.log(JSON.stringify(await command(action,input)));
+  }
   catch(error){console.log(JSON.stringify({ok:false,message:error.message}));process.exitCode=1;}
 }

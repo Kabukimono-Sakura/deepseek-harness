@@ -1,5 +1,7 @@
 # Windows 桌宠
 
+2026-11-26 新增 [Desktop 统一桥接](Unified-Desktop.md)：主人 QQ 任务由实际 Desktop 会话执行，桌宠同步任务状态。下文的 CLI 显示桥仍可单独使用。
+
 项目使用 [dsh-pet](https://github.com/PC2005-cloud/dsh-pet) 0.3.8，与 DSH 0.2.1-rc.2 配套；桌面运行时固定 Electron 43.3.0。首次安装会下载动画素材和 Electron，不需要模型 API Key。
 
 ```powershell
@@ -22,7 +24,7 @@ DSH_PET_URL=http://127.0.0.1:3847
 
 适配器只允许明确的回环 HTTP 地址，禁止跳转。它按[上游 HTTP 契约](https://github.com/PC2005-cloud/dsh-pet/blob/main/API.md)取得短期显示锁后投递文字，最多显示 10 秒后释放；不会使用强制释放或自动抢回锁。工作状态接口只有一个外部槽，当前只支持一个本地 CLI 写入者。
 
-**上游右键菜单的“对话”仍属于 dsh-pet 自己的对话链路和记忆，不是本项目统一 CLI。** 本阶段请从 CLI 输入统一会话，桌宠负责状态和输出显示。统一桌面输入界面属于后续工作。
+在 Windows 桌宠右键点「对话」可进入大肥鱼的统一 Desktop 会话，接着主人 QQ 私聊的话题。普通回复同时显示在气泡和主人 QQ 私聊。说「QQ 发点表情包」会发送图片，气泡根据 QQ 回执报告结果。QQ 离线时桌宠仍会回复，并提示这条消息未同步。[统一 Desktop 接入](Unified-Desktop.md)
 
 运行数据、Electron、下载缓存均位于项目内。安装器对固定版本的 Electron helper 应用一个经过 SHA256 校验的存储路径补丁，防止 Chromium 数据落到系统用户目录；补丁详情见 [存储决策](../decisions/0002-pet-storage.md)。插件升级前需要重新审查补丁。
 

@@ -53,6 +53,8 @@ internal sealed class ControlPanel : Form
 
         ActionButton(this, "全部启用", 24, 430, "all-start");
         ActionButton(this, "全部停用", 150, 430, "all-stop");
+        Button bili = PlainButton(this, "B 站账号", 267, 430); bili.Width = 99;
+        bili.Click += delegate { ShowBiliAccount(); };
         Button logs = PlainButton(this, "查看日志", 372, 430); logs.Click += delegate { OpenFolder("tmp"); };
         Button folder = PlainButton(this, "项目文件夹", 498, 430); folder.Click += delegate { OpenFolder(""); };
         Button exit = PlainButton(this, "退出面板", 624, 430); exit.Width = 112;
@@ -100,23 +102,84 @@ internal sealed class ControlPanel : Form
         string path = Path.Combine(root, name); Directory.CreateDirectory(path);
         Process.Start(new ProcessStartInfo("explorer.exe", "\"" + path + "\"") { UseShellExecute = true });
     }
-    private Dictionary<string, object> Call(string command) {
+    private Dictionary<string, object> Call(string command, string input = null) {
         string node = Path.Combine(root, ".tools", "node", "node.exe");
         string script = Path.Combine(root, "scripts", "dashboard.mjs");
         if (!File.Exists(node) || !File.Exists(script)) throw new Exception("请将面板放在项目根目录，保留 .tools 和 scripts 文件夹。");
         ProcessStartInfo start = new ProcessStartInfo(node, "\"" + script + "\" " + command);
         start.WorkingDirectory = root; start.UseShellExecute = false; start.CreateNoWindow = true;
         start.RedirectStandardOutput = true; start.RedirectStandardError = true;
+        start.RedirectStandardInput = input != null;
         start.StandardOutputEncoding = Encoding.UTF8; start.StandardErrorEncoding = Encoding.UTF8;
         using (Process process = Process.Start(start)) {
             Task<string> output = process.StandardOutput.ReadToEndAsync();
             Task<string> errors = process.StandardError.ReadToEndAsync();
+            if(input!=null) { process.StandardInput.Write(input); process.StandardInput.Close(); }
             process.WaitForExit(); Task.WaitAll(output, errors);
             try { return new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(output.Result.Trim()); }
             catch { throw new Exception("服务控制未返回有效结果，请查看项目日志。"); }
         }
     }
     private string Value(Dictionary<string, object> data, string key) { object value; return data.TryGetValue(key, out value) ? Convert.ToString(value) : ""; }
+    private void ShowBiliAccount() {
+        Dictionary<string,object> mode;
+        try { mode = Call("bili-mode"); } catch(Exception error) { notice.Text=error.Message; return; }
+        bool hasApp=String.Equals(Value(mode,"hasApp"),"True",StringComparison.OrdinalIgnoreCase);
+        using(Form dialog = new Form()) {
+            dialog.Text = "B 站账号管理"; dialog.StartPosition = FormStartPosition.CenterParent;
+            dialog.Font = Font; dialog.ClientSize = new Size(540,hasApp?360:202);
+            dialog.FormBorderStyle = FormBorderStyle.FixedDialog; dialog.MaximizeBox = false;
+            Label label = LabelAt(dialog,Value(mode,"message"),15,12,510,74);
+            var captions = new List<string>{"注册 / 登录","个人资料","创作中心","目标账号空间"};
+            var commands = new List<string>{"bili-login","bili-profile","bili-studio","bili-space"};
+            if(hasApp) { captions.AddRange(new[]{"授权给 DSH","核验并绑定"}); commands.AddRange(new[]{"bili-auth","bili-check"}); }
+            for(int i=0;i<commands.Count;i++) {
+                string action=commands[i];
+                Button button=PlainButton(dialog,captions[i],16+(i%3)*168,92+(i/3)*47);
+                button.Width=152;
+                button.Click += async delegate {
+                    if(!dialog.Enabled) return;
+                    dialog.Enabled=false;
+                    try {
+                        var data=await Task.Run(()=>Call(action));
+                        if(dialog.IsDisposed) return;
+                        label.Text=Value(data,"message");
+                        if(!String.Equals(Value(data,"ok"),"True",StringComparison.OrdinalIgnoreCase)) return;
+                        string url=Value(data,"url");
+                        if(action!="bili-check") {
+                            Uri target;
+                            if(Uri.TryCreate(url,UriKind.Absolute,out target) && target.Scheme=="https" &&
+                                Array.IndexOf(new[]{"passport.bilibili.com","account.bilibili.com","member.bilibili.com","space.bilibili.com"},target.Host)>=0)
+                                Process.Start(new ProcessStartInfo(url){UseShellExecute=true});
+                            return;
+                        }
+                        string id=Value(data,"openId");
+                        if(String.Equals(Value(data,"verified"),"True",StringComparison.OrdinalIgnoreCase) ||
+                            !System.Text.RegularExpressions.Regex.IsMatch(id,@"\A[A-Za-z0-9_-]{1,128}\z")) return;
+                        if(MessageBox.Show(dialog,"B 站返回的账号是「"+Value(data,"name")+"」。\n"+Value(data,"target")+"\n确认这是要交给大肥鱼的账号吗？",
+                            "绑定 B 站账号",MessageBoxButtons.YesNo,MessageBoxIcon.Question)==DialogResult.Yes) {
+                            var bound=await Task.Run(()=>Call("bili-bind "+id));
+                            if(!dialog.IsDisposed) label.Text=Value(bound,"message");
+                        }
+                    } catch(Exception error) { if(!dialog.IsDisposed) label.Text=error.Message; }
+                    finally { if(!dialog.IsDisposed) dialog.Enabled=true; }
+                };
+            }
+            if(!hasApp) { dialog.ShowDialog(this); return; }
+            LabelAt(dialog,"授权完成后，把浏览器地址栏里的完整回调地址粘贴在这里。",16,201,510,35);
+            TextBox redirect=new TextBox(); redirect.SetBounds(16,244,503,32);
+            redirect.UseSystemPasswordChar=true; dialog.Controls.Add(redirect);
+            Button finish=PlainButton(dialog,"完成授权",17,293);
+            finish.Click+=async delegate {
+                string input=redirect.Text.Trim(); if(input.Length==0) { label.Text="请先粘贴回调地址。"; return; }
+                redirect.Clear(); dialog.Enabled=false;
+                try { var result=await Task.Run(()=>Call("bili-callback",input)); if(!dialog.IsDisposed) label.Text=Value(result,"message"); }
+                catch(Exception error) { if(!dialog.IsDisposed) label.Text=error.Message; }
+                finally { if(!dialog.IsDisposed) dialog.Enabled=true; }
+            };
+            dialog.ShowDialog(this);
+        }
+    }
     private async Task RunAction(string command) {
         if (busy) return; busy = true; foreach (Button button in actions) button.Enabled = false;
         notice.Text = command == "greet" ? "DeepSeek 正在生成问候并发送，请稍候…" : command.Contains("stop") ? "正在安全停止，若正在回复，会等待它完成收尾…" : "正在处理，首次打开桌宠可能需要几十秒…";

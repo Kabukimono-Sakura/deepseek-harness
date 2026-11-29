@@ -6,6 +6,7 @@ import {projectRoot} from './project-env.mjs';
 import {NapcatLoginClient} from './napcat-login-client.mjs';
 import {isExpectedProcess} from './process-identity.mjs';
 const exec=promisify(execFile);
+const loginClient=new NapcatLoginClient();
 export async function verifyAccount(client,expected,disconnect){
  const state=await client.request('CheckLoginStatus');
  if(!state.isLogin)return {verified:false,expected};
@@ -17,7 +18,7 @@ export async function verifyAccount(client,expected,disconnect){
 }
 export async function checkAccount(){
  const expected=JSON.parse(readFileSync(join(projectRoot,'config/local.json'),'utf8')).qq.accountId;
- const result=await verifyAccount(new NapcatLoginClient(),expected,async()=>{
+ const result=await verifyAccount(loginClient,expected,async()=>{
   const pid=Number(readFileSync(join(projectRoot,'tmp/napcat-node.pid'),'utf8'));
   const executable=join(projectRoot,'.runtime/napcat-node-v4.18.41/node.exe');
   if(await isExpectedProcess(pid,executable)!==true)throw Error('无法确认登录进程');

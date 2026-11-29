@@ -1,0 +1,2510 @@
+{
+  "sources": {
+    "fluent": {
+      "repo": "microsoft/fluentui-emoji",
+      "revision": "1ffb34c752ecf5d402f04cfb4b392c77f57c54bc",
+      "license": "MIT",
+      "name": "Microsoft Fluent Emoji"
+    },
+    "noto": {
+      "repo": "googlefonts/noto-emoji",
+      "revision": "99701e07d3d1fe1bdbcdb14964547f0fd592966f",
+      "license": "Apache-2.0",
+      "name": "Google Noto Emoji 2D"
+    }
+  },
+  "items": [
+    {
+      "id": "fluent_1f600",
+      "source": "fluent",
+      "name": "开心",
+      "tags": [
+        "笑",
+        "开心",
+        "哈哈",
+        "早安"
+      ],
+      "path": "assets/Grinning face/3D/grinning_face_3d.png",
+      "sha256": "175d214df45fe18f6f106a9a094b695689d98abe6f343295fcbd690a7ee4f0ab"
+    },
+    {
+      "id": "noto_1f600",
+      "source": "noto",
+      "name": "开心",
+      "tags": [
+        "笑",
+        "开心",
+        "哈哈",
+        "早安"
+      ],
+      "path": "2D/png/128/emoji_u1f600.png",
+      "sha256": "b6f38b667fadc5765e956c0b87e2016c57eead7351e5107253536584ae0ef441"
+    },
+    {
+      "id": "fluent_1f603",
+      "source": "fluent",
+      "name": "大笑",
+      "tags": [
+        "高兴",
+        "笑脸",
+        "喜悦"
+      ],
+      "path": "assets/Grinning face with big eyes/3D/grinning_face_with_big_eyes_3d.png",
+      "sha256": "2e1e71709927b706cf9721c8f730afa735da4073685ce365a54e4951e5133c80"
+    },
+    {
+      "id": "noto_1f603",
+      "source": "noto",
+      "name": "大笑",
+      "tags": [
+        "高兴",
+        "笑脸",
+        "喜悦"
+      ],
+      "path": "2D/png/128/emoji_u1f603.png",
+      "sha256": "76dc6aa32934c268c435da39398e9f2b4231eae1f3d8cb2fa892122cbd02985c"
+    },
+    {
+      "id": "fluent_1f604",
+      "source": "fluent",
+      "name": "笑弯眼",
+      "tags": [
+        "欢喜",
+        "高兴",
+        "开心"
+      ],
+      "path": "assets/Grinning face with smiling eyes/3D/grinning_face_with_smiling_eyes_3d.png",
+      "sha256": "4661c4c7f43fc3aeb2e452d4be40782b1957b3ca944b2620886cd22c102dfdcf"
+    },
+    {
+      "id": "noto_1f604",
+      "source": "noto",
+      "name": "笑弯眼",
+      "tags": [
+        "欢喜",
+        "高兴",
+        "开心"
+      ],
+      "path": "2D/png/128/emoji_u1f604.png",
+      "sha256": "86fd6a83b6a0d000c2437df5dc305da8c93c59fff1aba99c3b6156378e1f492c"
+    },
+    {
+      "id": "fluent_1f606",
+      "source": "fluent",
+      "name": "笑得眯眼",
+      "tags": [
+        "哈哈",
+        "开心",
+        "好笑"
+      ],
+      "path": "assets/Grinning squinting face/3D/grinning_squinting_face_3d.png",
+      "sha256": "b9a3e632bd3cceb6e3d9233989c7629dc651ea3b970f53a94665cd67b0ea556d"
+    },
+    {
+      "id": "noto_1f606",
+      "source": "noto",
+      "name": "笑得眯眼",
+      "tags": [
+        "哈哈",
+        "开心",
+        "好笑"
+      ],
+      "path": "2D/png/128/emoji_u1f606.png",
+      "sha256": "496030ce339ab0091b584cb36b115610dd81e11fb7c96a4575de08463ba09d3e"
+    },
+    {
+      "id": "fluent_1f605",
+      "source": "fluent",
+      "name": "尴尬笑",
+      "tags": [
+        "汗",
+        "紧张",
+        "尴尬"
+      ],
+      "path": "assets/Grinning face with sweat/3D/grinning_face_with_sweat_3d.png",
+      "sha256": "dcac6dc921b77aabc16d524ed5d5067f66b6104d545c5f6396f7bbdba6d4cf2c"
+    },
+    {
+      "id": "noto_1f605",
+      "source": "noto",
+      "name": "尴尬笑",
+      "tags": [
+        "汗",
+        "紧张",
+        "尴尬"
+      ],
+      "path": "2D/png/128/emoji_u1f605.png",
+      "sha256": "ec80c1ea8076b862cd88834d66d04200dd2fc7997fb29c2ffe8c39aec73ffea2"
+    },
+    {
+      "id": "fluent_1f923",
+      "source": "fluent",
+      "name": "笑翻",
+      "tags": [
+        "笑死",
+        "地上打滚",
+        "哈哈"
+      ],
+      "path": "assets/Rolling on the floor laughing/3D/rolling_on_the_floor_laughing_3d.png",
+      "sha256": "22ebfd950c4df297e784babe1e31bc1713144615f78cb0262c8dc2ce0da90ca0"
+    },
+    {
+      "id": "noto_1f923",
+      "source": "noto",
+      "name": "笑翻",
+      "tags": [
+        "笑死",
+        "地上打滚",
+        "哈哈"
+      ],
+      "path": "2D/png/128/emoji_u1f923.png",
+      "sha256": "c7dc7a7f5f535797db0b01ad8052138833bb1b1b934ef1470dbac3f70c4fbdad"
+    },
+    {
+      "id": "fluent_1f602",
+      "source": "fluent",
+      "name": "笑哭",
+      "tags": [
+        "太好笑",
+        "笑出眼泪",
+        "哈哈"
+      ],
+      "path": "assets/Face with tears of joy/3D/face_with_tears_of_joy_3d.png",
+      "sha256": "8af20fb0c64c44a8d8c8d047c1410c5e529a37c3158d496832b380198ed2e9c3"
+    },
+    {
+      "id": "noto_1f602",
+      "source": "noto",
+      "name": "笑哭",
+      "tags": [
+        "太好笑",
+        "笑出眼泪",
+        "哈哈"
+      ],
+      "path": "2D/png/128/emoji_u1f602.png",
+      "sha256": "15952ae860a14f39726198bc3d0ed948730d8fdde5afaee488140b0f76ee566b"
+    },
+    {
+      "id": "fluent_1f642",
+      "source": "fluent",
+      "name": "微笑",
+      "tags": [
+        "礼貌",
+        "温柔",
+        "没问题"
+      ],
+      "path": "assets/Slightly smiling face/3D/slightly_smiling_face_3d.png",
+      "sha256": "6d7afa319ea9acf5d260ef019434ee37c6333fd20dcfa7a0fef4bb573f84ec1a"
+    },
+    {
+      "id": "noto_1f642",
+      "source": "noto",
+      "name": "微笑",
+      "tags": [
+        "礼貌",
+        "温柔",
+        "没问题"
+      ],
+      "path": "2D/png/128/emoji_u1f642.png",
+      "sha256": "c5dc56d16507c9673c245ce6b1ba7ba0962823e687bd71f8238502743d2782c3"
+    },
+    {
+      "id": "fluent_1f643",
+      "source": "fluent",
+      "name": "倒着笑",
+      "tags": [
+        "无奈",
+        "倒立",
+        "玩笑"
+      ],
+      "path": "assets/Upside-down face/3D/upside-down_face_3d.png",
+      "sha256": "de4e2d827973cc3c0288daa26559389847a3cf3a1b2597be85f40e7056aeea42"
+    },
+    {
+      "id": "noto_1f643",
+      "source": "noto",
+      "name": "倒着笑",
+      "tags": [
+        "无奈",
+        "倒立",
+        "玩笑"
+      ],
+      "path": "2D/png/128/emoji_u1f643.png",
+      "sha256": "0cbb253563bdcf32ae8d0b087cb7f3591f8071001c7ef9558c1b2c2fef158476"
+    },
+    {
+      "id": "fluent_1f609",
+      "source": "fluent",
+      "name": "眨眼",
+      "tags": [
+        "默契",
+        "玩笑",
+        "逗你"
+      ],
+      "path": "assets/Winking face/3D/winking_face_3d.png",
+      "sha256": "f14edbaa23f127ee6ee7c4a17b35969405a3c441b3f79c3356cc6406c1bf9ae4"
+    },
+    {
+      "id": "noto_1f609",
+      "source": "noto",
+      "name": "眨眼",
+      "tags": [
+        "默契",
+        "玩笑",
+        "逗你"
+      ],
+      "path": "2D/png/128/emoji_u1f609.png",
+      "sha256": "e8251fdc5aa3cc051d30ba5a507158ccb1ba2d34e60980550ec2cf9777e21a63"
+    },
+    {
+      "id": "fluent_1f60a",
+      "source": "fluent",
+      "name": "害羞笑",
+      "tags": [
+        "害羞",
+        "开心",
+        "甜"
+      ],
+      "path": "assets/Smiling face with smiling eyes/3D/smiling_face_with_smiling_eyes_3d.png",
+      "sha256": "73dce77bd423b2531809763025d20faca40d2391fd12dc1fc88a986872d8214a"
+    },
+    {
+      "id": "noto_1f60a",
+      "source": "noto",
+      "name": "害羞笑",
+      "tags": [
+        "害羞",
+        "开心",
+        "甜"
+      ],
+      "path": "2D/png/128/emoji_u1f60a.png",
+      "sha256": "784c957be9d0b6666fc7893834fef7695a7f692b5fecaed1bbb0e7ddc3c2c143"
+    },
+    {
+      "id": "fluent_1f607",
+      "source": "fluent",
+      "name": "小天使",
+      "tags": [
+        "乖",
+        "无辜",
+        "天使"
+      ],
+      "path": "assets/Smiling face with halo/3D/smiling_face_with_halo_3d.png",
+      "sha256": "e8f119ffa91001b094448ae148ee6d29fbbdbf6d718b5669b670c75b61e2f03b"
+    },
+    {
+      "id": "noto_1f607",
+      "source": "noto",
+      "name": "小天使",
+      "tags": [
+        "乖",
+        "无辜",
+        "天使"
+      ],
+      "path": "2D/png/128/emoji_u1f607.png",
+      "sha256": "8fc50ef61da433059a7b7675fbb34f701692cbe92ee709e012008d460607df3f"
+    },
+    {
+      "id": "fluent_1f970",
+      "source": "fluent",
+      "name": "满脸爱心",
+      "tags": [
+        "喜欢",
+        "可爱",
+        "幸福"
+      ],
+      "path": "assets/Smiling face with hearts/3D/smiling_face_with_hearts_3d.png",
+      "sha256": "2b8c4abe57a81fe3805ec0c271f855984e9f4a7a1d10053050a4db7b6def778e"
+    },
+    {
+      "id": "noto_1f970",
+      "source": "noto",
+      "name": "满脸爱心",
+      "tags": [
+        "喜欢",
+        "可爱",
+        "幸福"
+      ],
+      "path": "2D/png/128/emoji_u1f970.png",
+      "sha256": "a5528a9ef746b67a5539915fb7c7464c83bf309301d461af84447300f0fc96ee"
+    },
+    {
+      "id": "fluent_1f60d",
+      "source": "fluent",
+      "name": "心眼",
+      "tags": [
+        "喜欢",
+        "好爱",
+        "惊艳"
+      ],
+      "path": "assets/Smiling face with heart-eyes/3D/smiling_face_with_heart-eyes_3d.png",
+      "sha256": "2b5ab00dd73673faa86463eac8787b7fc366935c4d82a54451df33443190b9cc"
+    },
+    {
+      "id": "noto_1f60d",
+      "source": "noto",
+      "name": "心眼",
+      "tags": [
+        "喜欢",
+        "好爱",
+        "惊艳"
+      ],
+      "path": "2D/png/128/emoji_u1f60d.png",
+      "sha256": "29dc43614f56e119a0f83ddb11e144531401ee41f7fcfaf5e067bfedb88267dc"
+    },
+    {
+      "id": "fluent_1f929",
+      "source": "fluent",
+      "name": "星星眼",
+      "tags": [
+        "期待",
+        "佩服",
+        "惊喜"
+      ],
+      "path": "assets/Star-struck/3D/star-struck_3d.png",
+      "sha256": "89a14e242892cbe067095b75eb51cd55692841bceb384a45a90f8f3f8b9b2e9b"
+    },
+    {
+      "id": "noto_1f929",
+      "source": "noto",
+      "name": "星星眼",
+      "tags": [
+        "期待",
+        "佩服",
+        "惊喜"
+      ],
+      "path": "2D/png/128/emoji_u1f929.png",
+      "sha256": "a44c16bda5f84a5210ffe67c315f7804501d01cf89996ca49a94cd8f53d03efa"
+    },
+    {
+      "id": "fluent_1f618",
+      "source": "fluent",
+      "name": "飞吻",
+      "tags": [
+        "亲亲",
+        "贴贴",
+        "爱你"
+      ],
+      "path": "assets/Face blowing a kiss/3D/face_blowing_a_kiss_3d.png",
+      "sha256": "5a993350588f243ae13c011b5cb8cc4a5f497d2cc213adfefc5ded40196afe10"
+    },
+    {
+      "id": "noto_1f618",
+      "source": "noto",
+      "name": "飞吻",
+      "tags": [
+        "亲亲",
+        "贴贴",
+        "爱你"
+      ],
+      "path": "2D/png/128/emoji_u1f618.png",
+      "sha256": "098ca6f22dadcedb7c3a6e803fa68739426d4b7826ed17744acc8a70d992b759"
+    },
+    {
+      "id": "fluent_1f617",
+      "source": "fluent",
+      "name": "亲亲",
+      "tags": [
+        "亲吻",
+        "贴贴",
+        "撒娇"
+      ],
+      "path": "assets/Kissing face/3D/kissing_face_3d.png",
+      "sha256": "eb1fdf9b01b484262c279791370d901bbc541b156d7ebf196c2c2a454f9c78a0"
+    },
+    {
+      "id": "noto_1f617",
+      "source": "noto",
+      "name": "亲亲",
+      "tags": [
+        "亲吻",
+        "贴贴",
+        "撒娇"
+      ],
+      "path": "2D/png/128/emoji_u1f617.png",
+      "sha256": "6d7db44cf8c4603f96a8512d330b82ab148624c1ac210ef4f12b6731f755b6e9"
+    },
+    {
+      "id": "fluent_1f60b",
+      "source": "fluent",
+      "name": "好吃",
+      "tags": [
+        "馋",
+        "美食",
+        "吃饭"
+      ],
+      "path": "assets/Face savoring food/3D/face_savoring_food_3d.png",
+      "sha256": "5e058b31cb8e7260d4a95fb1156a17ca11ce1a198524b4b33f162cbe0866c0c6"
+    },
+    {
+      "id": "noto_1f60b",
+      "source": "noto",
+      "name": "好吃",
+      "tags": [
+        "馋",
+        "美食",
+        "吃饭"
+      ],
+      "path": "2D/png/128/emoji_u1f60b.png",
+      "sha256": "faaac23f4a6684569d41ff5a568fdba0060ef02e17e26aba757a74491eb96d49"
+    },
+    {
+      "id": "fluent_1f61b",
+      "source": "fluent",
+      "name": "吐舌",
+      "tags": [
+        "调皮",
+        "逗你",
+        "吐舌头"
+      ],
+      "path": "assets/Face with tongue/3D/face_with_tongue_3d.png",
+      "sha256": "606fe49cf6dd67f01e602f4553eda41055e2705b491f9cc4ef3544b6714b595d"
+    },
+    {
+      "id": "noto_1f61b",
+      "source": "noto",
+      "name": "吐舌",
+      "tags": [
+        "调皮",
+        "逗你",
+        "吐舌头"
+      ],
+      "path": "2D/png/128/emoji_u1f61b.png",
+      "sha256": "9609c6a3835e77e59406d42096dcaa0ed82d32e20686a265a2a99a2a5f006ee2"
+    },
+    {
+      "id": "fluent_1f61d",
+      "source": "fluent",
+      "name": "眯眼吐舌",
+      "tags": [
+        "搞怪",
+        "调皮",
+        "扮鬼脸"
+      ],
+      "path": "assets/Squinting face with tongue/3D/squinting_face_with_tongue_3d.png",
+      "sha256": "e3185f2b4cbcc8f553618c037417c42bdc4c397a7c2372d3379623ca4ad113ff"
+    },
+    {
+      "id": "noto_1f61d",
+      "source": "noto",
+      "name": "眯眼吐舌",
+      "tags": [
+        "搞怪",
+        "调皮",
+        "扮鬼脸"
+      ],
+      "path": "2D/png/128/emoji_u1f61d.png",
+      "sha256": "c51627746ecd009f9257ef4a6713f9c6f187f8ce18407bcfc4339a9736beeec4"
+    },
+    {
+      "id": "fluent_1f92a",
+      "source": "fluent",
+      "name": "搞怪笑",
+      "tags": [
+        "发疯",
+        "调皮",
+        "快乐"
+      ],
+      "path": "assets/Zany face/3D/zany_face_3d.png",
+      "sha256": "3d7805655cb653c12dc4662a58dc447fadae80b29ffc2f5a28e3dbabba2f81da"
+    },
+    {
+      "id": "noto_1f92a",
+      "source": "noto",
+      "name": "搞怪笑",
+      "tags": [
+        "发疯",
+        "调皮",
+        "快乐"
+      ],
+      "path": "2D/png/128/emoji_u1f92a.png",
+      "sha256": "47b8b9e9391395b5a2493ef5f050102a0f28c9cc2bea73c1da2d2fa1b2573efa"
+    },
+    {
+      "id": "fluent_1f911",
+      "source": "fluent",
+      "name": "发财啦",
+      "tags": [
+        "赚钱",
+        "有钱",
+        "钱"
+      ],
+      "path": "assets/Money-mouth face/3D/money-mouth_face_3d.png",
+      "sha256": "4b505c1e10e3fbdafa92ff787a8c3c6732dc66861483c52525cd00facfff179a"
+    },
+    {
+      "id": "noto_1f911",
+      "source": "noto",
+      "name": "发财啦",
+      "tags": [
+        "赚钱",
+        "有钱",
+        "钱"
+      ],
+      "path": "2D/png/128/emoji_u1f911.png",
+      "sha256": "69c3b9fb3e6ae0ba17e6946c7d62a9e40afb91f81010386a40b709b849fe6806"
+    },
+    {
+      "id": "noto_1f917",
+      "source": "noto",
+      "name": "抱抱",
+      "tags": [
+        "拥抱",
+        "安慰",
+        "想你"
+      ],
+      "path": "2D/png/128/emoji_u1f917.png",
+      "sha256": "b93181548c007d9024866d8a46d90ecf93c74e2400d05682fbef3f8828e7548e"
+    },
+    {
+      "id": "fluent_1f92d",
+      "source": "fluent",
+      "name": "偷笑",
+      "tags": [
+        "捂嘴",
+        "偷偷笑",
+        "害羞"
+      ],
+      "path": "assets/Face with hand over mouth/3D/face_with_hand_over_mouth_3d.png",
+      "sha256": "c87c0277c7b0ade675b69a5c90482041d8b5af42bbccd19bf0b88e8ee0865086"
+    },
+    {
+      "id": "noto_1f92d",
+      "source": "noto",
+      "name": "偷笑",
+      "tags": [
+        "捂嘴",
+        "偷偷笑",
+        "害羞"
+      ],
+      "path": "2D/png/128/emoji_u1f92d.png",
+      "sha256": "4504927acb9b27e0990de4217cc25ba5a8ebb57a363e6c198d238846e53b4ac0"
+    },
+    {
+      "id": "fluent_1f92b",
+      "source": "fluent",
+      "name": "嘘",
+      "tags": [
+        "保密",
+        "安静",
+        "小声"
+      ],
+      "path": "assets/Shushing face/3D/shushing_face_3d.png",
+      "sha256": "0045661e6269e01b454cf9c54aea5c81e00891b76f36932046dc2a77502fe95b"
+    },
+    {
+      "id": "noto_1f92b",
+      "source": "noto",
+      "name": "嘘",
+      "tags": [
+        "保密",
+        "安静",
+        "小声"
+      ],
+      "path": "2D/png/128/emoji_u1f92b.png",
+      "sha256": "3b14e1fa6d9c4971bcc32c2db40d84c44fad5b7631b0755e095e92444bee0545"
+    },
+    {
+      "id": "fluent_1f914",
+      "source": "fluent",
+      "name": "思考",
+      "tags": [
+        "认真",
+        "想一想",
+        "考虑"
+      ],
+      "path": "assets/Thinking face/3D/thinking_face_3d.png",
+      "sha256": "cd29da5c3886e1e25726d3cf6ff79faa2f0d631b1c0873b115be287d358fc4be"
+    },
+    {
+      "id": "noto_1f914",
+      "source": "noto",
+      "name": "思考",
+      "tags": [
+        "认真",
+        "想一想",
+        "考虑"
+      ],
+      "path": "2D/png/128/emoji_u1f914.png",
+      "sha256": "785169a150cb7a3b66e12155899e7b5fdccb687f3f30ea8efdb8bc96419209df"
+    },
+    {
+      "id": "fluent_1f910",
+      "source": "fluent",
+      "name": "闭嘴",
+      "tags": [
+        "保密",
+        "不说",
+        "拉链"
+      ],
+      "path": "assets/Zipper-mouth face/3D/zipper-mouth_face_3d.png",
+      "sha256": "6323ff0a73399f14f4f21271d8254ec53abe53e237a771350d574978747ceca9"
+    },
+    {
+      "id": "noto_1f910",
+      "source": "noto",
+      "name": "闭嘴",
+      "tags": [
+        "保密",
+        "不说",
+        "拉链"
+      ],
+      "path": "2D/png/128/emoji_u1f910.png",
+      "sha256": "5434f0172cc6510b909b8656203104e735fe82852176fd593e8dac9f6bd1abcc"
+    },
+    {
+      "id": "fluent_1f928",
+      "source": "fluent",
+      "name": "挑眉",
+      "tags": [
+        "怀疑",
+        "问号",
+        "真的假的"
+      ],
+      "path": "assets/Face with raised eyebrow/3D/face_with_raised_eyebrow_3d.png",
+      "sha256": "13e2bca9b7a3cc83c2a14214fb540e7f6ea0826750ecfdc0d1e9f8ee66567b53"
+    },
+    {
+      "id": "noto_1f928",
+      "source": "noto",
+      "name": "挑眉",
+      "tags": [
+        "怀疑",
+        "问号",
+        "真的假的"
+      ],
+      "path": "2D/png/128/emoji_u1f928.png",
+      "sha256": "69b5a1db7b328d890f15201e3a610135d78ed05f8c9e1f5f0357517b54727057"
+    },
+    {
+      "id": "fluent_1f610",
+      "source": "fluent",
+      "name": "无语",
+      "tags": [
+        "面无表情",
+        "懵",
+        "失言"
+      ],
+      "path": "assets/Neutral face/3D/neutral_face_3d.png",
+      "sha256": "94e84241cbbf2a5fcceda4c32b0e5a02ea537453791b2bfdadfb99e6891baf9b"
+    },
+    {
+      "id": "noto_1f610",
+      "source": "noto",
+      "name": "无语",
+      "tags": [
+        "面无表情",
+        "懵",
+        "失言"
+      ],
+      "path": "2D/png/128/emoji_u1f610.png",
+      "sha256": "b5ca3d8d94b2d148942c824ebd408ac84c0fa46d26dc6e409f32a83a727a96e4"
+    },
+    {
+      "id": "fluent_1f611",
+      "source": "fluent",
+      "name": "给整无语了",
+      "tags": [
+        "面无表情",
+        "放空",
+        "无话可说"
+      ],
+      "path": "assets/Expressionless face/3D/expressionless_face_3d.png",
+      "sha256": "6e7bb93a79ad236ff2b79bc8d2b0f2b0e8b0ef4ac04d134cb09d79233c2c213c"
+    },
+    {
+      "id": "noto_1f611",
+      "source": "noto",
+      "name": "给整无语了",
+      "tags": [
+        "面无表情",
+        "放空",
+        "无话可说"
+      ],
+      "path": "2D/png/128/emoji_u1f611.png",
+      "sha256": "f6d4742ef047762193f0f0e8e80f20090646405fe7a1ef8d63a32bdedfe9328a"
+    },
+    {
+      "id": "fluent_1f636",
+      "source": "fluent",
+      "name": "沉默",
+      "tags": [
+        "说不出",
+        "空白",
+        "呆"
+      ],
+      "path": "assets/Face without mouth/3D/face_without_mouth_3d.png",
+      "sha256": "8f5afd9e68f1409d241fdfe14d880f5e630030f8a95df8bf7fb71d3082030db1"
+    },
+    {
+      "id": "noto_1f636",
+      "source": "noto",
+      "name": "沉默",
+      "tags": [
+        "说不出",
+        "空白",
+        "呆"
+      ],
+      "path": "2D/png/128/emoji_u1f636.png",
+      "sha256": "e58047d058f5d2bf092d7cf2c58081724f46049a2bea303e9e42f507284fe4ca"
+    },
+    {
+      "id": "fluent_1f60f",
+      "source": "fluent",
+      "name": "得意",
+      "tags": [
+        "坏笑",
+        "得瑟",
+        "皮"
+      ],
+      "path": "assets/Smirking face/3D/smirking_face_3d.png",
+      "sha256": "bf047787b8a7984d1def106ff6fc92b9178fe32b8c2c2b775daec9bae56165b6"
+    },
+    {
+      "id": "noto_1f60f",
+      "source": "noto",
+      "name": "得意",
+      "tags": [
+        "坏笑",
+        "得瑟",
+        "皮"
+      ],
+      "path": "2D/png/128/emoji_u1f60f.png",
+      "sha256": "8ddbab5be8c85859fb1587ee44d8a5596f2d1160bd1d6b1a097b5aec50f390d7"
+    },
+    {
+      "id": "fluent_1f612",
+      "source": "fluent",
+      "name": "不屑",
+      "tags": [
+        "不高兴",
+        "无语",
+        "嫌弃"
+      ],
+      "path": "assets/Unamused face/3D/unamused_face_3d.png",
+      "sha256": "039b56c0f5713dd1f80d1bbb3b0c18632992f301334f423719973148d5cc8c2d"
+    },
+    {
+      "id": "noto_1f612",
+      "source": "noto",
+      "name": "不屑",
+      "tags": [
+        "不高兴",
+        "无语",
+        "嫌弃"
+      ],
+      "path": "2D/png/128/emoji_u1f612.png",
+      "sha256": "5be3f85f83b105f57741711b87789d92ba2c8c474415107e84a752c65fc8e5df"
+    },
+    {
+      "id": "fluent_1f644",
+      "source": "fluent",
+      "name": "白眼",
+      "tags": [
+        "翻白眼",
+        "无语",
+        "嫌弃"
+      ],
+      "path": "assets/Face with rolling eyes/3D/face_with_rolling_eyes_3d.png",
+      "sha256": "2c1d7babfd5b788a90d960bf3690c39fcdc9cad37b0c7cad6c4b5d6d1b79d8c4"
+    },
+    {
+      "id": "noto_1f644",
+      "source": "noto",
+      "name": "白眼",
+      "tags": [
+        "翻白眼",
+        "无语",
+        "嫌弃"
+      ],
+      "path": "2D/png/128/emoji_u1f644.png",
+      "sha256": "e731313fe55d2670885ad42d1c8cd834c1c0faed7b3d5262c5e1d1e6721e86d5"
+    },
+    {
+      "id": "fluent_1f62c",
+      "source": "fluent",
+      "name": "牙缝尴尬",
+      "tags": [
+        "尬住",
+        "尴尬",
+        "紧张"
+      ],
+      "path": "assets/Grimacing face/3D/grimacing_face_3d.png",
+      "sha256": "da83b5b22030d740aee3c8f827009e7b7ebd24ade86d4560f8ba773b39f4be3e"
+    },
+    {
+      "id": "noto_1f62c",
+      "source": "noto",
+      "name": "牙缝尴尬",
+      "tags": [
+        "尬住",
+        "尴尬",
+        "紧张"
+      ],
+      "path": "2D/png/128/emoji_u1f62c.png",
+      "sha256": "dc6429fd2c73d3990eadd8f5bc080d2bb3d94199be68a455eeb8d1b4908a198e"
+    },
+    {
+      "id": "fluent_1f60c",
+      "source": "fluent",
+      "name": "松口气",
+      "tags": [
+        "放松",
+        "舒坦",
+        "安心"
+      ],
+      "path": "assets/Relieved face/3D/relieved_face_3d.png",
+      "sha256": "847ffd80565cb5762d524f86c93a75ddd91cb32de5e0992b7f8507855fcf1ab5"
+    },
+    {
+      "id": "noto_1f60c",
+      "source": "noto",
+      "name": "松口气",
+      "tags": [
+        "放松",
+        "舒坦",
+        "安心"
+      ],
+      "path": "2D/png/128/emoji_u1f60c.png",
+      "sha256": "d2f346316aa9a9c489f65be26fee056c8597964892d1d37257f348de5742918f"
+    },
+    {
+      "id": "fluent_1f614",
+      "source": "fluent",
+      "name": "低落",
+      "tags": [
+        "苦恼",
+        "失落",
+        "难过"
+      ],
+      "path": "assets/Pensive face/3D/pensive_face_3d.png",
+      "sha256": "61431f47c41035697aa8241c6c8e2d49fd618a9c1857446aa96d4e85c8633c16"
+    },
+    {
+      "id": "noto_1f614",
+      "source": "noto",
+      "name": "低落",
+      "tags": [
+        "苦恼",
+        "失落",
+        "难过"
+      ],
+      "path": "2D/png/128/emoji_u1f614.png",
+      "sha256": "eb6f043f66fe3d33b4bdee8ccf5e4652589db6b9129d7f820a8d0343c6c2a4ba"
+    },
+    {
+      "id": "fluent_1f62a",
+      "source": "fluent",
+      "name": "困困",
+      "tags": [
+        "打瞌睡",
+        "犯困",
+        "睡觉"
+      ],
+      "path": "assets/Sleepy face/3D/sleepy_face_3d.png",
+      "sha256": "0d5d74dc3802603b3df9234da6f671afd1ed1d80cf2d6f27f907841f3299201e"
+    },
+    {
+      "id": "noto_1f62a",
+      "source": "noto",
+      "name": "困困",
+      "tags": [
+        "打瞌睡",
+        "犯困",
+        "睡觉"
+      ],
+      "path": "2D/png/128/emoji_u1f62a.png",
+      "sha256": "9951bc4f1d088ac95a6a29f1f1023481dc79e1bef92348ae686a5e854bfcd63a"
+    },
+    {
+      "id": "fluent_1f634",
+      "source": "fluent",
+      "name": "睡着啦",
+      "tags": [
+        "晚安",
+        "睡觉",
+        "困",
+        "睡了"
+      ],
+      "path": "assets/Sleeping face/3D/sleeping_face_3d.png",
+      "sha256": "c7d1cd5d04ae7214b6ae92b9802b6c860729c755da0020ccec22c7c8171f18fa"
+    },
+    {
+      "id": "noto_1f634",
+      "source": "noto",
+      "name": "睡着啦",
+      "tags": [
+        "晚安",
+        "睡觉",
+        "困",
+        "睡了"
+      ],
+      "path": "2D/png/128/emoji_u1f634.png",
+      "sha256": "f9224b8818cfa8aabcf2a964137045b7bea5fb34f23d0667488e3692ab3da15b"
+    },
+    {
+      "id": "fluent_1f924",
+      "source": "fluent",
+      "name": "馋了",
+      "tags": [
+        "流口水",
+        "馋",
+        "好吃"
+      ],
+      "path": "assets/Drooling face/3D/drooling_face_3d.png",
+      "sha256": "f516c3a62a05b82bd3af9ca2f5b7c6c95850ea8a819873c4134ad804e4472e26"
+    },
+    {
+      "id": "noto_1f924",
+      "source": "noto",
+      "name": "馋了",
+      "tags": [
+        "流口水",
+        "馋",
+        "好吃"
+      ],
+      "path": "2D/png/128/emoji_u1f924.png",
+      "sha256": "a4ec845f1745cab568e29cb9cff7abd98a3d34c4784205d92a7d51fa5c1c567c"
+    },
+    {
+      "id": "fluent_1f637",
+      "source": "fluent",
+      "name": "戴口罩",
+      "tags": [
+        "生病",
+        "保重",
+        "口罩"
+      ],
+      "path": "assets/Face with medical mask/3D/face_with_medical_mask_3d.png",
+      "sha256": "eb7eb9e877dbaf7f530bce6c9eeb0a03c028127cbba0cf98b7b3944e1f97d5b2"
+    },
+    {
+      "id": "noto_1f637",
+      "source": "noto",
+      "name": "戴口罩",
+      "tags": [
+        "生病",
+        "保重",
+        "口罩"
+      ],
+      "path": "2D/png/128/emoji_u1f637.png",
+      "sha256": "059bbf4a8589a0ab6f9c257469da63b9dae3217162e859361498e2ae4e0171af"
+    },
+    {
+      "id": "fluent_1f912",
+      "source": "fluent",
+      "name": "发烧",
+      "tags": [
+        "生病",
+        "不舒服",
+        "体温"
+      ],
+      "path": "assets/Face with thermometer/3D/face_with_thermometer_3d.png",
+      "sha256": "d3277e8900f877a16725314505f380075eb8588e073c410dd487d26491a38322"
+    },
+    {
+      "id": "noto_1f912",
+      "source": "noto",
+      "name": "发烧",
+      "tags": [
+        "生病",
+        "不舒服",
+        "体温"
+      ],
+      "path": "2D/png/128/emoji_u1f912.png",
+      "sha256": "534ca166445c7088d303fc714bc0cce84516f4acf4e4c860beb747e0283f6351"
+    },
+    {
+      "id": "fluent_1f975",
+      "source": "fluent",
+      "name": "好热",
+      "tags": [
+        "热",
+        "中暑",
+        "夏天"
+      ],
+      "path": "assets/Hot face/3D/hot_face_3d.png",
+      "sha256": "6266103d439cfbe33857199b407d16b108bd68b452cb594f477167b7ff9a7059"
+    },
+    {
+      "id": "noto_1f975",
+      "source": "noto",
+      "name": "好热",
+      "tags": [
+        "热",
+        "中暑",
+        "夏天"
+      ],
+      "path": "2D/png/128/emoji_u1f975.png",
+      "sha256": "27aff0483f691f5a232fb2c35725ef1663c958972a00125351aad0b6794062c1"
+    },
+    {
+      "id": "fluent_1f976",
+      "source": "fluent",
+      "name": "冷死",
+      "tags": [
+        "冷",
+        "冬天",
+        "冻"
+      ],
+      "path": "assets/Cold face/3D/cold_face_3d.png",
+      "sha256": "0196625191a24519055a6eec8526b4c6b215197a93dc477a1f51657fa5486bad"
+    },
+    {
+      "id": "noto_1f976",
+      "source": "noto",
+      "name": "冷死",
+      "tags": [
+        "冷",
+        "冬天",
+        "冻"
+      ],
+      "path": "2D/png/128/emoji_u1f976.png",
+      "sha256": "159e7e74a082b74708cecc8588af8ce5b3e9953e2a0990e05febf7d6a75e36d7"
+    },
+    {
+      "id": "noto_1f635",
+      "source": "noto",
+      "name": "晕乎乎",
+      "tags": [
+        "晕",
+        "眼花",
+        "晕头"
+      ],
+      "path": "2D/png/128/emoji_u1f635.png",
+      "sha256": "e6472cb29b0c62d463e7a6841300b70faa3f56d8efa7318dc0d12eab5e801a2a"
+    },
+    {
+      "id": "fluent_1f92f",
+      "source": "fluent",
+      "name": "震惊",
+      "tags": [
+        "炸裂",
+        "脑袋炸了",
+        "震惊"
+      ],
+      "path": "assets/Exploding head/3D/exploding_head_3d.png",
+      "sha256": "a915d5b325dbe3130fed54ebaf793777ab88b54c130560f8f3c17ad1af2bcdaf"
+    },
+    {
+      "id": "noto_1f92f",
+      "source": "noto",
+      "name": "震惊",
+      "tags": [
+        "炸裂",
+        "脑袋炸了",
+        "震惊"
+      ],
+      "path": "2D/png/128/emoji_u1f92f.png",
+      "sha256": "b080d6a8b9cb33ca69960dfb5706ebb71a08887d0c2dfc76dcdb6afd1a2f4421"
+    },
+    {
+      "id": "fluent_1f973",
+      "source": "fluent",
+      "name": "庆祝",
+      "tags": [
+        "生日",
+        "恭喜",
+        "派对",
+        "开心"
+      ],
+      "path": "assets/Partying face/3D/partying_face_3d.png",
+      "sha256": "e01bd94de6b85468f6e59da55d380985c363f6bc300b412d18290f143f7e44a9"
+    },
+    {
+      "id": "noto_1f973",
+      "source": "noto",
+      "name": "庆祝",
+      "tags": [
+        "生日",
+        "恭喜",
+        "派对",
+        "开心"
+      ],
+      "path": "2D/png/128/emoji_u1f973.png",
+      "sha256": "039dcc27a0e2fae40504a14786ecaabbc72aab5a91f3ce3e0c92dad33d6b924a"
+    },
+    {
+      "id": "fluent_1f60e",
+      "source": "fluent",
+      "name": "酷",
+      "tags": [
+        "墨镜",
+        "酷",
+        "潇洒"
+      ],
+      "path": "assets/Smiling face with sunglasses/3D/smiling_face_with_sunglasses_3d.png",
+      "sha256": "e98cb43a7a531289c82eb57441eb20cd88cb53b895c212d8e3abf05dd2647da1"
+    },
+    {
+      "id": "noto_1f60e",
+      "source": "noto",
+      "name": "酷",
+      "tags": [
+        "墨镜",
+        "酷",
+        "潇洒"
+      ],
+      "path": "2D/png/128/emoji_u1f60e.png",
+      "sha256": "f9c79c861760ba2e360fd3a009fc68f0f7075570d0d6a4291e48823c606f9a69"
+    },
+    {
+      "id": "fluent_1f913",
+      "source": "fluent",
+      "name": "学霸",
+      "tags": [
+        "学习",
+        "眼镜",
+        "懂了"
+      ],
+      "path": "assets/Nerd face/3D/nerd_face_3d.png",
+      "sha256": "315caf53dc0f11091494c8cceacda4ef316ae2eb28e02d2cf95a7bb34bad806e"
+    },
+    {
+      "id": "noto_1f913",
+      "source": "noto",
+      "name": "学霸",
+      "tags": [
+        "学习",
+        "眼镜",
+        "懂了"
+      ],
+      "path": "2D/png/128/emoji_u1f913.png",
+      "sha256": "1be85591b7c80302dce3f6e7d6a38fb75ae58696598d890434fb3ccaa6db4be1"
+    },
+    {
+      "id": "fluent_1f615",
+      "source": "fluent",
+      "name": "困惑",
+      "tags": [
+        "疑问",
+        "问号",
+        "不懂"
+      ],
+      "path": "assets/Confused face/3D/confused_face_3d.png",
+      "sha256": "86b74cbfda53e682ca7789a750a2ba3e4aede49e6b39b7a73b86fbb8bb98fb3a"
+    },
+    {
+      "id": "noto_1f615",
+      "source": "noto",
+      "name": "困惑",
+      "tags": [
+        "疑问",
+        "问号",
+        "不懂"
+      ],
+      "path": "2D/png/128/emoji_u1f615.png",
+      "sha256": "7b9f8cdbe75ab665b984b4aa343e6da9614f1be6fbacfbc6f8978b6e63c9598e"
+    },
+    {
+      "id": "fluent_1f61f",
+      "source": "fluent",
+      "name": "担心",
+      "tags": [
+        "焦虑",
+        "发愁",
+        "担心"
+      ],
+      "path": "assets/Worried face/3D/worried_face_3d.png",
+      "sha256": "64d09ae71fdb180c563b929ce7f352019ebb9ad797e3510873dabc6e7d022cf5"
+    },
+    {
+      "id": "noto_1f61f",
+      "source": "noto",
+      "name": "担心",
+      "tags": [
+        "焦虑",
+        "发愁",
+        "担心"
+      ],
+      "path": "2D/png/128/emoji_u1f61f.png",
+      "sha256": "7372afd3bab74f399e1df956656816b9a884c1cd861aaa16df352ef3b587589f"
+    },
+    {
+      "id": "fluent_1f62e",
+      "source": "fluent",
+      "name": "张嘴惊讶",
+      "tags": [
+        "啊",
+        "惊讶",
+        "震惊"
+      ],
+      "path": "assets/Face with open mouth/3D/face_with_open_mouth_3d.png",
+      "sha256": "d625adc79700a83d26f15d602f6e8158598f5f80fa8d839014bc938c06222046"
+    },
+    {
+      "id": "noto_1f62e",
+      "source": "noto",
+      "name": "张嘴惊讶",
+      "tags": [
+        "啊",
+        "惊讶",
+        "震惊"
+      ],
+      "path": "2D/png/128/emoji_u1f62e.png",
+      "sha256": "11958561f8ac3bcb5db1ba802de7e248c5e47d0fca709efac24db4a4d605402d"
+    },
+    {
+      "id": "fluent_1f632",
+      "source": "fluent",
+      "name": "惊呆",
+      "tags": [
+        "哇",
+        "吃惊",
+        "震撼"
+      ],
+      "path": "assets/Astonished face/3D/astonished_face_3d.png",
+      "sha256": "7b4fd7ff6da369b503ad95c4a33e984f6ba1fbd9e08f7851d9d5ad7e67c7c51f"
+    },
+    {
+      "id": "noto_1f632",
+      "source": "noto",
+      "name": "惊呆",
+      "tags": [
+        "哇",
+        "吃惊",
+        "震撼"
+      ],
+      "path": "2D/png/128/emoji_u1f632.png",
+      "sha256": "bfd2cd132b41b225c2c9bd16bf67e95c90621a4247f3ad2635648e0ec03a2062"
+    },
+    {
+      "id": "fluent_1f633",
+      "source": "fluent",
+      "name": "脸红",
+      "tags": [
+        "害羞",
+        "尴尬",
+        "脸红"
+      ],
+      "path": "assets/Flushed face/3D/flushed_face_3d.png",
+      "sha256": "6058b2f5d07f7e3bfb569cbfc0d156b059bd672b53d467ca66ba3d64f81c5a9e"
+    },
+    {
+      "id": "noto_1f633",
+      "source": "noto",
+      "name": "脸红",
+      "tags": [
+        "害羞",
+        "尴尬",
+        "脸红"
+      ],
+      "path": "2D/png/128/emoji_u1f633.png",
+      "sha256": "1792cd941ef286a980bf4221299e2b19b663176c49404f57e817f2cf3a5c1765"
+    },
+    {
+      "id": "fluent_1f97a",
+      "source": "fluent",
+      "name": "可怜巴巴",
+      "tags": [
+        "可怜",
+        "撒娇",
+        "呜呜",
+        "请求"
+      ],
+      "path": "assets/Pleading face/3D/pleading_face_3d.png",
+      "sha256": "7dfc89c51118f0adecf886063b5eafce140a613075394ebe22ed9dd2bd9e9c4f"
+    },
+    {
+      "id": "noto_1f97a",
+      "source": "noto",
+      "name": "可怜巴巴",
+      "tags": [
+        "可怜",
+        "撒娇",
+        "呜呜",
+        "请求"
+      ],
+      "path": "2D/png/128/emoji_u1f97a.png",
+      "sha256": "f8986871de667010851c15ab1f706514f958d7183d4ba4fa3214d1e00d49fdaa"
+    },
+    {
+      "id": "fluent_1f622",
+      "source": "fluent",
+      "name": "哭了",
+      "tags": [
+        "流泪",
+        "难过",
+        "委屈"
+      ],
+      "path": "assets/Crying face/3D/crying_face_3d.png",
+      "sha256": "9fb63e831445543e063c675ea3d428feedfe4c66a6630ae0f9223c6f9b17653f"
+    },
+    {
+      "id": "noto_1f622",
+      "source": "noto",
+      "name": "哭了",
+      "tags": [
+        "流泪",
+        "难过",
+        "委屈"
+      ],
+      "path": "2D/png/128/emoji_u1f622.png",
+      "sha256": "09db75cacadbf2171fe120c060fd622f54eee0ee8d11cb47191f6a019e23231f"
+    },
+    {
+      "id": "fluent_1f62d",
+      "source": "fluent",
+      "name": "大哭",
+      "tags": [
+        "呜呜",
+        "崩溃",
+        "伤心"
+      ],
+      "path": "assets/Loudly crying face/3D/loudly_crying_face_3d.png",
+      "sha256": "9e7b740110d12731e7416c8958b88bfadd75e0e7121ab0245e581e8f70491e02"
+    },
+    {
+      "id": "noto_1f62d",
+      "source": "noto",
+      "name": "大哭",
+      "tags": [
+        "呜呜",
+        "崩溃",
+        "伤心"
+      ],
+      "path": "2D/png/128/emoji_u1f62d.png",
+      "sha256": "e2eed5a559395fc18f45875458192f9a200d24cb16f0f0fe1c62e8f01d18c3e3"
+    },
+    {
+      "id": "fluent_1f631",
+      "source": "fluent",
+      "name": "尖叫",
+      "tags": [
+        "害怕",
+        "震惊",
+        "救命"
+      ],
+      "path": "assets/Face screaming in fear/3D/face_screaming_in_fear_3d.png",
+      "sha256": "fe82efcca47346ff85d85b6e947f9c70dcb9e8ba463b1900053b23f1faf37789"
+    },
+    {
+      "id": "noto_1f631",
+      "source": "noto",
+      "name": "尖叫",
+      "tags": [
+        "害怕",
+        "震惊",
+        "救命"
+      ],
+      "path": "2D/png/128/emoji_u1f631.png",
+      "sha256": "932775e6f84b6b93fda255adfc86f526308d8825ec0b812d0314cbadf207a258"
+    },
+    {
+      "id": "fluent_1f629",
+      "source": "fluent",
+      "name": "好累",
+      "tags": [
+        "疲惫",
+        "心累",
+        "不行了"
+      ],
+      "path": "assets/Weary face/3D/weary_face_3d.png",
+      "sha256": "ddce4283a7067604462da8975918140037112b77d118a4a3caf0cee99d0dae6d"
+    },
+    {
+      "id": "noto_1f629",
+      "source": "noto",
+      "name": "好累",
+      "tags": [
+        "疲惫",
+        "心累",
+        "不行了"
+      ],
+      "path": "2D/png/128/emoji_u1f629.png",
+      "sha256": "9158a5400641bf774e5f405fed58ae0d4b1983eff9911212d6e8297a0e3ad189"
+    },
+    {
+      "id": "noto_1f621",
+      "source": "noto",
+      "name": "气红脸",
+      "tags": [
+        "愤怒",
+        "生气",
+        "气死"
+      ],
+      "path": "2D/png/128/emoji_u1f621.png",
+      "sha256": "f299f0ca39caa34ddd99a6d0299922ff8c1480d35c48e43be29677154ab6168d"
+    },
+    {
+      "id": "fluent_1f620",
+      "source": "fluent",
+      "name": "生气",
+      "tags": [
+        "怒",
+        "发火",
+        "不高兴"
+      ],
+      "path": "assets/Angry face/3D/angry_face_3d.png",
+      "sha256": "7e1ae11f16a882e61391c42d860632525290d11d7e9bb5e8ecab02f63d305414"
+    },
+    {
+      "id": "noto_1f620",
+      "source": "noto",
+      "name": "生气",
+      "tags": [
+        "怒",
+        "发火",
+        "不高兴"
+      ],
+      "path": "2D/png/128/emoji_u1f620.png",
+      "sha256": "c4505e92ecef5748bf35af0f61d43650b53be20e51c8e9c40dbd25ab6b92283c"
+    },
+    {
+      "id": "noto_1f44b",
+      "source": "noto",
+      "name": "打招呼",
+      "tags": [
+        "你好",
+        "拜拜",
+        "再见",
+        "hello"
+      ],
+      "path": "2D/png/128/emoji_u1f44b.png",
+      "sha256": "3aa97de7a71fe81bfbe53d49d5c008ef911fdb37e2e811050666e94dd7ffbe3b"
+    },
+    {
+      "id": "noto_1f44d",
+      "source": "noto",
+      "name": "点赞",
+      "tags": [
+        "好",
+        "耶",
+        "同意",
+        "可以",
+        "棒"
+      ],
+      "path": "2D/png/128/emoji_u1f44d.png",
+      "sha256": "a17fcf51fee3abc247210f28b130802fc381e01971699bbefa40eaf89adb3a02"
+    },
+    {
+      "id": "noto_1f44e",
+      "source": "noto",
+      "name": "倒赞",
+      "tags": [
+        "不行",
+        "反对",
+        "差"
+      ],
+      "path": "2D/png/128/emoji_u1f44e.png",
+      "sha256": "1c3d1ef61ee63facdeb6c5b80e5b0566689c1e909697673e8a2da282dd2cfa45"
+    },
+    {
+      "id": "noto_1f44f",
+      "source": "noto",
+      "name": "鼓掌",
+      "tags": [
+        "祝贺",
+        "赞",
+        "厉害",
+        "鼓掌"
+      ],
+      "path": "2D/png/128/emoji_u1f44f.png",
+      "sha256": "8c64101727234ab7f2b10cfb5ace2ec98f2360ca0823ce77074ac35e6319534a"
+    },
+    {
+      "id": "noto_1f64c",
+      "source": "noto",
+      "name": "举手欢呼",
+      "tags": [
+        "胜利",
+        "庆祝",
+        "开心"
+      ],
+      "path": "2D/png/128/emoji_u1f64c.png",
+      "sha256": "4c3e869eac434d6dc0ef6126e9099938b5ff879fe82a398429b093236eac21f5"
+    },
+    {
+      "id": "noto_1f64f",
+      "source": "noto",
+      "name": "拜托",
+      "tags": [
+        "拜托",
+        "感谢",
+        "谢谢",
+        "辛苦"
+      ],
+      "path": "2D/png/128/emoji_u1f64f.png",
+      "sha256": "622fe626654195732630b7be5683109dc48944001f23688099d03ead4c023bd8"
+    },
+    {
+      "id": "noto_1f44c",
+      "source": "noto",
+      "name": "没问题",
+      "tags": [
+        "好",
+        "可以",
+        "OK",
+        "收到"
+      ],
+      "path": "2D/png/128/emoji_u1f44c.png",
+      "sha256": "d4e30d08bcd1bda2220bd688a1e984a7e3f25ca72231739d0bab007e25dd9899"
+    },
+    {
+      "id": "fluent_1f91d",
+      "source": "fluent",
+      "name": "达成共识",
+      "tags": [
+        "成交",
+        "握手",
+        "同意"
+      ],
+      "path": "assets/Handshake/3D/handshake_3d.png",
+      "sha256": "fd0c3ae54cf208f371636263f4c972b54ac929fef0455b9d15ce72c04fee0f2b"
+    },
+    {
+      "id": "noto_1f91d",
+      "source": "noto",
+      "name": "达成共识",
+      "tags": [
+        "成交",
+        "握手",
+        "同意"
+      ],
+      "path": "2D/png/128/emoji_u1f91d.png",
+      "sha256": "ece70d50775522b067df9824e0288a167cc240c08c679805be060936b2a52df8"
+    },
+    {
+      "id": "noto_1f4aa",
+      "source": "noto",
+      "name": "加油",
+      "tags": [
+        "努力",
+        "肌肉",
+        "加油"
+      ],
+      "path": "2D/png/128/emoji_u1f4aa.png",
+      "sha256": "6b045c171481c0eab16be4967cd1e3e2d93e2f9161de8c727fb143119ae3f354"
+    },
+    {
+      "id": "fluent_1f389",
+      "source": "fluent",
+      "name": "庆祝撒花",
+      "tags": [
+        "恭喜",
+        "派对",
+        "庆祝",
+        "撒花",
+        "成功"
+      ],
+      "path": "assets/Party popper/3D/party_popper_3d.png",
+      "sha256": "70a8e2f9daf1646be9e773751b7f3b6b281a2415cf29c3c3aeebd9c923cdc3e0"
+    },
+    {
+      "id": "noto_1f389",
+      "source": "noto",
+      "name": "庆祝撒花",
+      "tags": [
+        "恭喜",
+        "派对",
+        "庆祝",
+        "撒花",
+        "成功"
+      ],
+      "path": "2D/png/128/emoji_u1f389.png",
+      "sha256": "d761a0d17048bfe3e96842f3dfe444fe18780f3a2285792f6da7ce1697fc2a19"
+    },
+    {
+      "id": "fluent_1f388",
+      "source": "fluent",
+      "name": "气球",
+      "tags": [
+        "庆祝",
+        "生日",
+        "快乐"
+      ],
+      "path": "assets/Balloon/3D/balloon_3d.png",
+      "sha256": "1f3ae11652b440750cfd3e724888b3827d8e9349367cea80e57e33fd45588215"
+    },
+    {
+      "id": "noto_1f388",
+      "source": "noto",
+      "name": "气球",
+      "tags": [
+        "庆祝",
+        "生日",
+        "快乐"
+      ],
+      "path": "2D/png/128/emoji_u1f388.png",
+      "sha256": "7efbfa64b59cbee4a61a17b1d5af8887cb70dda9b94e9e8463a557fe6e01cd11"
+    },
+    {
+      "id": "fluent_1f381",
+      "source": "fluent",
+      "name": "礼物",
+      "tags": [
+        "惊喜",
+        "送礼",
+        "生日"
+      ],
+      "path": "assets/Wrapped gift/3D/wrapped_gift_3d.png",
+      "sha256": "fc9c446401c9fb347f4e9f47e6023247208126047d9ec32059d5e14e127fb562"
+    },
+    {
+      "id": "noto_1f381",
+      "source": "noto",
+      "name": "礼物",
+      "tags": [
+        "惊喜",
+        "送礼",
+        "生日"
+      ],
+      "path": "2D/png/128/emoji_u1f381.png",
+      "sha256": "bb3d856ad41f446ff7a1608c022d63a79c0bfd9711e20801ee8b28b88686608f"
+    },
+    {
+      "id": "fluent_1f382",
+      "source": "fluent",
+      "name": "生日蛋糕",
+      "tags": [
+        "生日",
+        "祝福",
+        "蛋糕"
+      ],
+      "path": "assets/Birthday cake/3D/birthday_cake_3d.png",
+      "sha256": "5c5d6961fde0fa82d1aa2242f938ff10b0327e791674c625c912f13ff206933b"
+    },
+    {
+      "id": "noto_1f382",
+      "source": "noto",
+      "name": "生日蛋糕",
+      "tags": [
+        "生日",
+        "祝福",
+        "蛋糕"
+      ],
+      "path": "2D/png/128/emoji_u1f382.png",
+      "sha256": "443132575b72424951acabf320b3498ccf22ac0ed657a18da4b5a299c468108a"
+    },
+    {
+      "id": "fluent_2728",
+      "source": "fluent",
+      "name": "亮闪闪",
+      "tags": [
+        "闪光",
+        "闪亮",
+        "好看"
+      ],
+      "path": "assets/Sparkles/3D/sparkles_3d.png",
+      "sha256": "e4490c9ff74a3fd73a8f99c760d65b6ed51b8a3e4ad28da137fec050b77e1058"
+    },
+    {
+      "id": "noto_2728",
+      "source": "noto",
+      "name": "亮闪闪",
+      "tags": [
+        "闪光",
+        "闪亮",
+        "好看"
+      ],
+      "path": "2D/png/128/emoji_u2728.png",
+      "sha256": "b2b75dce4ea6dc9790fa424285f92781b2e06394682350a943b1fea8ea411d84"
+    },
+    {
+      "id": "fluent_1f31f",
+      "source": "fluent",
+      "name": "发光的星",
+      "tags": [
+        "星星",
+        "厉害",
+        "点亮"
+      ],
+      "path": "assets/Glowing star/3D/glowing_star_3d.png",
+      "sha256": "a8041e122bfebbc72ff85c294568561ae77dc97ae322f747292c082901a3bef7"
+    },
+    {
+      "id": "noto_1f31f",
+      "source": "noto",
+      "name": "发光的星",
+      "tags": [
+        "星星",
+        "厉害",
+        "点亮"
+      ],
+      "path": "2D/png/128/emoji_u1f31f.png",
+      "sha256": "593eae0fdb268a3d1bcbcb4f0152445de91f80e2ce2a9b8810c43912ad458778"
+    },
+    {
+      "id": "fluent_1f525",
+      "source": "fluent",
+      "name": "火了",
+      "tags": [
+        "火",
+        "酷",
+        "燃",
+        "热烈"
+      ],
+      "path": "assets/Fire/3D/fire_3d.png",
+      "sha256": "d56355132d73df1741edcf37cb4e21ad54f1c46eeb76fa17224607abf4128c3f"
+    },
+    {
+      "id": "noto_1f525",
+      "source": "noto",
+      "name": "火了",
+      "tags": [
+        "火",
+        "酷",
+        "燃",
+        "热烈"
+      ],
+      "path": "2D/png/128/emoji_u1f525.png",
+      "sha256": "24bf25eb9bdb8b89a5254fe303b9d4d8f3f96d722b9a8eff1afdec5cf40369a5"
+    },
+    {
+      "id": "fluent_1f680",
+      "source": "fluent",
+      "name": "冲啊",
+      "tags": [
+        "开始",
+        "上线",
+        "发射",
+        "速度",
+        "冲"
+      ],
+      "path": "assets/Rocket/3D/rocket_3d.png",
+      "sha256": "4636925a1dfc76a45dc83c08b983699d39143a0978f794a4e2dfb6cbffdcd7ab"
+    },
+    {
+      "id": "noto_1f680",
+      "source": "noto",
+      "name": "冲啊",
+      "tags": [
+        "开始",
+        "上线",
+        "发射",
+        "速度",
+        "冲"
+      ],
+      "path": "2D/png/128/emoji_u1f680.png",
+      "sha256": "d9b82f12caa1a7708274061407dbc25e11557dd19931c9ef0b2c07cb45222db4"
+    },
+    {
+      "id": "fluent_1f4af",
+      "source": "fluent",
+      "name": "满分",
+      "tags": [
+        "厉害",
+        "完美",
+        "一百分"
+      ],
+      "path": "assets/Hundred points/3D/hundred_points_3d.png",
+      "sha256": "2c9411a425e60a538a7ee5125d21c9fa2610e827f8d38d0c953e5d8cda8562cf"
+    },
+    {
+      "id": "noto_1f4af",
+      "source": "noto",
+      "name": "满分",
+      "tags": [
+        "厉害",
+        "完美",
+        "一百分"
+      ],
+      "path": "2D/png/128/emoji_u1f4af.png",
+      "sha256": "90b4590abcca8d6225d0020a81ae4cbc544ac48bb2b5158c39fb15b25d3bb538"
+    },
+    {
+      "id": "fluent_2764",
+      "source": "fluent",
+      "name": "红心",
+      "tags": [
+        "喜欢",
+        "爱心",
+        "好感"
+      ],
+      "path": "assets/Red heart/3D/red_heart_3d.png",
+      "sha256": "7218cb9f08ed1ef38fcd83fe699a1125d07f50725f4c87a68cb7c9f4efb3c32b"
+    },
+    {
+      "id": "noto_2764",
+      "source": "noto",
+      "name": "红心",
+      "tags": [
+        "喜欢",
+        "爱心",
+        "好感"
+      ],
+      "path": "2D/png/128/emoji_u2764.png",
+      "sha256": "1d41a1bc85be895f01f0b07997e3a5619ab3f685e3edbf8c0ad6853d378e6fe0"
+    },
+    {
+      "id": "fluent_1f495",
+      "source": "fluent",
+      "name": "两颗心",
+      "tags": [
+        "贴贴",
+        "爱",
+        "喜欢"
+      ],
+      "path": "assets/Two hearts/3D/two_hearts_3d.png",
+      "sha256": "b882b5354fd3da839dfb0d2dc0481dfbedddd0d4e91eef43a4894580199dbad9"
+    },
+    {
+      "id": "noto_1f495",
+      "source": "noto",
+      "name": "两颗心",
+      "tags": [
+        "贴贴",
+        "爱",
+        "喜欢"
+      ],
+      "path": "2D/png/128/emoji_u1f495.png",
+      "sha256": "d0a3e1b2ed153b36d09c0243c304249442562eab5cf2fd5e5e5506d66575aaa9"
+    },
+    {
+      "id": "fluent_1f494",
+      "source": "fluent",
+      "name": "心碎",
+      "tags": [
+        "伤心",
+        "心碎",
+        "扎心"
+      ],
+      "path": "assets/Broken heart/3D/broken_heart_3d.png",
+      "sha256": "d4f336d4cc70a2dd316ecb546995f9fbae3d80f3c9d236ad69046097bc80befb"
+    },
+    {
+      "id": "noto_1f494",
+      "source": "noto",
+      "name": "心碎",
+      "tags": [
+        "伤心",
+        "心碎",
+        "扎心"
+      ],
+      "path": "2D/png/128/emoji_u1f494.png",
+      "sha256": "6be817230f5bd73a190ced57389d221b3b22f85193c50a862c11b5489e64272e"
+    },
+    {
+      "id": "fluent_1f4a4",
+      "source": "fluent",
+      "name": "晚安",
+      "tags": [
+        "困",
+        "睡觉",
+        "晚安",
+        "zz"
+      ],
+      "path": "assets/Zzz/3D/zzz_3d.png",
+      "sha256": "d4cbbecd5b80d16f003678a49d70cc3af500c0e9f0bdae855ddc6fce072e2931"
+    },
+    {
+      "id": "noto_1f4a4",
+      "source": "noto",
+      "name": "晚安",
+      "tags": [
+        "困",
+        "睡觉",
+        "晚安",
+        "zz"
+      ],
+      "path": "2D/png/128/emoji_u1f4a4.png",
+      "sha256": "fa69aa6baaf4ad28676c1118ee2ff0da765cb3f2559e8d5e33656f03cb54f78a"
+    },
+    {
+      "id": "fluent_2615",
+      "source": "fluent",
+      "name": "来杯咖啡",
+      "tags": [
+        "咖啡",
+        "早安",
+        "工作",
+        "提神"
+      ],
+      "path": "assets/Hot beverage/3D/hot_beverage_3d.png",
+      "sha256": "edeaa3fca5eace5f2546efcd3b3e42ef1fd389a0c51d374dbf7863731db8f314"
+    },
+    {
+      "id": "noto_2615",
+      "source": "noto",
+      "name": "来杯咖啡",
+      "tags": [
+        "咖啡",
+        "早安",
+        "工作",
+        "提神"
+      ],
+      "path": "2D/png/128/emoji_u2615.png",
+      "sha256": "935f15a04ff24911bef524216559dfb5314a818fdfbd50064273c3d7fecaea35"
+    },
+    {
+      "id": "fluent_1f375",
+      "source": "fluent",
+      "name": "喝茶",
+      "tags": [
+        "喝茶",
+        "放松",
+        "休息"
+      ],
+      "path": "assets/Teacup without handle/3D/teacup_without_handle_3d.png",
+      "sha256": "dfe2e8975bab243637c9d05a2453850c99fe4a4b9c762f55fd8b631dfadff954"
+    },
+    {
+      "id": "noto_1f375",
+      "source": "noto",
+      "name": "喝茶",
+      "tags": [
+        "喝茶",
+        "放松",
+        "休息"
+      ],
+      "path": "2D/png/128/emoji_u1f375.png",
+      "sha256": "17ef3bf2d93d3429aefad5c9576de53f6ccb40a395553211c71f98fde931a47b"
+    },
+    {
+      "id": "fluent_1f431",
+      "source": "fluent",
+      "name": "猫猫",
+      "tags": [
+        "猫",
+        "小猫",
+        "萌",
+        "可爱"
+      ],
+      "path": "assets/Cat face/3D/cat_face_3d.png",
+      "sha256": "d930f2aee8ae47cb3ca26f2594ddd15df42345d952b5903b776adf4a728860b5"
+    },
+    {
+      "id": "noto_1f431",
+      "source": "noto",
+      "name": "猫猫",
+      "tags": [
+        "猫",
+        "小猫",
+        "萌",
+        "可爱"
+      ],
+      "path": "2D/png/128/emoji_u1f431.png",
+      "sha256": "81cba1f23a3dfe65f9081f65f17deb3ac9c0d49a4eb00454438230a953fbdf32"
+    },
+    {
+      "id": "fluent_1f436",
+      "source": "fluent",
+      "name": "狗狗",
+      "tags": [
+        "狗",
+        "小狗",
+        "萌"
+      ],
+      "path": "assets/Dog face/3D/dog_face_3d.png",
+      "sha256": "7db4c311218a47053e490ec53e7b3995bb83246b0d6992e135868a5220bb32e7"
+    },
+    {
+      "id": "noto_1f436",
+      "source": "noto",
+      "name": "狗狗",
+      "tags": [
+        "狗",
+        "小狗",
+        "萌"
+      ],
+      "path": "2D/png/128/emoji_u1f436.png",
+      "sha256": "52edf44f6d63e18cc130df3790126762fc8d2902752d0383de9578c764f5ccbf"
+    },
+    {
+      "id": "fluent_1f43c",
+      "source": "fluent",
+      "name": "熊猫",
+      "tags": [
+        "熊猫",
+        "可爱",
+        "吃竹子"
+      ],
+      "path": "assets/Panda/3D/panda_3d.png",
+      "sha256": "31524ed035f8d769bc7d437268f30a65eb309ea216e84c09823d4f36c2f97070"
+    },
+    {
+      "id": "noto_1f43c",
+      "source": "noto",
+      "name": "熊猫",
+      "tags": [
+        "熊猫",
+        "可爱",
+        "吃竹子"
+      ],
+      "path": "2D/png/128/emoji_u1f43c.png",
+      "sha256": "97fb0531e16532b4ece1b41712a03885003be56813e53623be506a8d64411f64"
+    },
+    {
+      "id": "fluent_1f426",
+      "source": "fluent",
+      "name": "小鸟",
+      "tags": [
+        "鸟",
+        "小鸟",
+        "可爱"
+      ],
+      "path": "assets/Bird/3D/bird_3d.png",
+      "sha256": "eeb6e0a3a54f7b5ec2b32995a1062ba3380eebd5f9a00d7158f3cfbb978c31a2"
+    },
+    {
+      "id": "noto_1f426",
+      "source": "noto",
+      "name": "小鸟",
+      "tags": [
+        "鸟",
+        "小鸟",
+        "可爱"
+      ],
+      "path": "2D/png/128/emoji_u1f426.png",
+      "sha256": "d64fffb967389d61fb72514d4557bb8054cf16ae9285778101f7eac87b65f18e"
+    },
+    {
+      "id": "fluent_1f41f",
+      "source": "fluent",
+      "name": "鱼鱼",
+      "tags": [
+        "鱼",
+        "鱼鱼",
+        "大鱼",
+        "大肥鱼"
+      ],
+      "path": "assets/Fish/3D/fish_3d.png",
+      "sha256": "d219342f1f416f2a89b5f6d412743bc809ac75d3be3d8cff0bc0cf5af5e288fa"
+    },
+    {
+      "id": "noto_1f41f",
+      "source": "noto",
+      "name": "鱼鱼",
+      "tags": [
+        "鱼",
+        "鱼鱼",
+        "大鱼",
+        "大肥鱼"
+      ],
+      "path": "2D/png/128/emoji_u1f41f.png",
+      "sha256": "64170ffc41e71265a4566304ddc61c6c9f53f3ef0dae30d34f5aad043f1eea28"
+    },
+    {
+      "id": "fluent_1f420",
+      "source": "fluent",
+      "name": "小鱼",
+      "tags": [
+        "鱼",
+        "热带鱼",
+        "游"
+      ],
+      "path": "assets/Tropical fish/3D/tropical_fish_3d.png",
+      "sha256": "6179b36bbd40d25863d2dc7e9680a2e6d922f354fdada4fb707c5ebfae845808"
+    },
+    {
+      "id": "noto_1f420",
+      "source": "noto",
+      "name": "小鱼",
+      "tags": [
+        "鱼",
+        "热带鱼",
+        "游"
+      ],
+      "path": "2D/png/128/emoji_u1f420.png",
+      "sha256": "714a57747566c2de0afa3f7378174fe3548e40a1bcdade855f1ee227915b0659"
+    },
+    {
+      "id": "fluent_1f438",
+      "source": "fluent",
+      "name": "青蛙",
+      "tags": [
+        "蛙",
+        "青蛙",
+        "可爱"
+      ],
+      "path": "assets/Frog/3D/frog_3d.png",
+      "sha256": "c7926ce26b08536982d021237b10024fd5dd0153fd8bd0334a4eb8e457fb2111"
+    },
+    {
+      "id": "noto_1f438",
+      "source": "noto",
+      "name": "青蛙",
+      "tags": [
+        "蛙",
+        "青蛙",
+        "可爱"
+      ],
+      "path": "2D/png/128/emoji_u1f438.png",
+      "sha256": "cdbfa980af2abdd88dd0dc458a8cccb6be06be86d8b2b4d701800339266c623d"
+    },
+    {
+      "id": "fluent_1f41d",
+      "source": "fluent",
+      "name": "小蜜蜂",
+      "tags": [
+        "蜜蜂",
+        "忙",
+        "工作"
+      ],
+      "path": "assets/Honeybee/3D/honeybee_3d.png",
+      "sha256": "7769854974b0fe9d75ccf16943f7f01773c87a1b1f2f84feb16327be46c69ef2"
+    },
+    {
+      "id": "noto_1f41d",
+      "source": "noto",
+      "name": "小蜜蜂",
+      "tags": [
+        "蜜蜂",
+        "忙",
+        "工作"
+      ],
+      "path": "2D/png/128/emoji_u1f41d.png",
+      "sha256": "1600250a183109b42716f70e22411008eaaa03bd57d334ea422fed02e40e926a"
+    },
+    {
+      "id": "fluent_1f984",
+      "source": "fluent",
+      "name": "独角兽",
+      "tags": [
+        "魔法",
+        "梦幻",
+        "彩虹"
+      ],
+      "path": "assets/Unicorn/3D/unicorn_3d.png",
+      "sha256": "7d4a8a3e1040e9ba2b5a562413e258ebacc812e5c6d87946b3de53a66d1736b4"
+    },
+    {
+      "id": "noto_1f984",
+      "source": "noto",
+      "name": "独角兽",
+      "tags": [
+        "魔法",
+        "梦幻",
+        "彩虹"
+      ],
+      "path": "2D/png/128/emoji_u1f984.png",
+      "sha256": "dcf1effa7beb50c726faa57fb6848cfec8afb591feadcdcf48ff90ad1bd43afa"
+    },
+    {
+      "id": "fluent_1f308",
+      "source": "fluent",
+      "name": "彩虹",
+      "tags": [
+        "美好",
+        "有希望",
+        "彩虹"
+      ],
+      "path": "assets/Rainbow/3D/rainbow_3d.png",
+      "sha256": "81c60a96369047dd287b9fb54d02d29fe1e9b7fe3f00924330037e861b1fbd81"
+    },
+    {
+      "id": "noto_1f308",
+      "source": "noto",
+      "name": "彩虹",
+      "tags": [
+        "美好",
+        "有希望",
+        "彩虹"
+      ],
+      "path": "2D/png/128/emoji_u1f308.png",
+      "sha256": "7c9ad249dd1257d312821fed49babbb95c2656709e335dadbbff15a682c82465"
+    },
+    {
+      "id": "fluent_1f319",
+      "source": "fluent",
+      "name": "月亮",
+      "tags": [
+        "晚安",
+        "夜晚",
+        "月亮"
+      ],
+      "path": "assets/Crescent moon/3D/crescent_moon_3d.png",
+      "sha256": "0a5b5192390983789d430e37582dfda343be19bf8246feda73108484771ba09d"
+    },
+    {
+      "id": "noto_1f319",
+      "source": "noto",
+      "name": "月亮",
+      "tags": [
+        "晚安",
+        "夜晚",
+        "月亮"
+      ],
+      "path": "2D/png/128/emoji_u1f319.png",
+      "sha256": "1f8c7b12f29e745e72f8c90cf1cedcc3dad3176ce840e899affb7507f6b233ff"
+    },
+    {
+      "id": "fluent_2600",
+      "source": "fluent",
+      "name": "太阳出来啦",
+      "tags": [
+        "早安",
+        "阳光",
+        "太阳"
+      ],
+      "path": "assets/Sun/3D/sun_3d.png",
+      "sha256": "c9bb15d03d4b1e6151d97e12119ac93bbd2bcb5e713a49c1fcfc11ece54caec1"
+    },
+    {
+      "id": "noto_2600",
+      "source": "noto",
+      "name": "太阳出来啦",
+      "tags": [
+        "早安",
+        "阳光",
+        "太阳"
+      ],
+      "path": "2D/png/128/emoji_u2600.png",
+      "sha256": "60e35ea0d682e0ea787333b5952ac3e6168b2bea4d276cd74d615e0599d2f772"
+    },
+    {
+      "id": "fluent_1f4a1",
+      "source": "fluent",
+      "name": "想到了",
+      "tags": [
+        "点子",
+        "灵感",
+        "灯泡"
+      ],
+      "path": "assets/Light bulb/3D/light_bulb_3d.png",
+      "sha256": "df7b09aa18301507e6fb8c279df66d9afa465b6fed3e63d2efa84dacebdbbf79"
+    },
+    {
+      "id": "noto_1f4a1",
+      "source": "noto",
+      "name": "想到了",
+      "tags": [
+        "点子",
+        "灵感",
+        "灯泡"
+      ],
+      "path": "2D/png/128/emoji_u1f4a1.png",
+      "sha256": "3b57447c18ca9a6bd2df7f17fdf22fb5ee1135bd07fda592e2a34c705060c1c2"
+    },
+    {
+      "id": "fluent_1f4dd",
+      "source": "fluent",
+      "name": "小纸条",
+      "tags": [
+        "记下来",
+        "记录",
+        "便签"
+      ],
+      "path": "assets/Memo/3D/memo_3d.png",
+      "sha256": "bddf602ea6a0988a77ef51187a3ac8b526791a614a8bb7123705359319a81dcd"
+    },
+    {
+      "id": "noto_1f4dd",
+      "source": "noto",
+      "name": "小纸条",
+      "tags": [
+        "记下来",
+        "记录",
+        "便签"
+      ],
+      "path": "2D/png/128/emoji_u1f4dd.png",
+      "sha256": "8e82ef5de620ca9d369120ce07693c83c96a13bc009e64319333fcb624c87119"
+    },
+    {
+      "id": "fluent_1f3ae",
+      "source": "fluent",
+      "name": "手柄",
+      "tags": [
+        "游戏",
+        "打游戏",
+        "手柄"
+      ],
+      "path": "assets/Video game/3D/video_game_3d.png",
+      "sha256": "4b01e22089defe553717d49624e673cb5492ecdd9c6a8eddb7e6ba12d400c0da"
+    },
+    {
+      "id": "noto_1f3ae",
+      "source": "noto",
+      "name": "手柄",
+      "tags": [
+        "游戏",
+        "打游戏",
+        "手柄"
+      ],
+      "path": "2D/png/128/emoji_u1f3ae.png",
+      "sha256": "0a2185f610a764f74799dade32c14ba5bb1a939b08023042b96776ba00764c3f"
+    },
+    {
+      "id": "fluent_1f4da",
+      "source": "fluent",
+      "name": "书堆",
+      "tags": [
+        "学习",
+        "读书",
+        "资料"
+      ],
+      "path": "assets/Books/3D/books_3d.png",
+      "sha256": "36f75eaa1e1a849fc950f43962b447c206d96244858468240a6a81beaa97f7be"
+    },
+    {
+      "id": "noto_1f4da",
+      "source": "noto",
+      "name": "书堆",
+      "tags": [
+        "学习",
+        "读书",
+        "资料"
+      ],
+      "path": "2D/png/128/emoji_u1f4da.png",
+      "sha256": "bf6ef5456018c6f087be2a33d182ea265ed5a23989c3df0b02ceea0bde42034d"
+    },
+    {
+      "id": "fluent_1f3a7",
+      "source": "fluent",
+      "name": "戴耳机",
+      "tags": [
+        "音乐",
+        "听歌",
+        "耳机"
+      ],
+      "path": "assets/Headphone/3D/headphone_3d.png",
+      "sha256": "e7c26d433340b1706f20c733558da412cbf70b1a95048d51a80eb0ed2c0a02c9"
+    },
+    {
+      "id": "noto_1f3a7",
+      "source": "noto",
+      "name": "戴耳机",
+      "tags": [
+        "音乐",
+        "听歌",
+        "耳机"
+      ],
+      "path": "2D/png/128/emoji_u1f3a7.png",
+      "sha256": "e3371920f5e48c9bb2704f8e03b0a642144122965b2412ef9f1ecef230be3754"
+    },
+    {
+      "id": "fluent_1f37f",
+      "source": "fluent",
+      "name": "吃瓜看戏",
+      "tags": [
+        "围观",
+        "看戏",
+        "爆米花"
+      ],
+      "path": "assets/Popcorn/3D/popcorn_3d.png",
+      "sha256": "28ef7634d377bd78856b9ce45ba252e4455bf82988ce7e468a89042a4d805f6c"
+    },
+    {
+      "id": "noto_1f37f",
+      "source": "noto",
+      "name": "吃瓜看戏",
+      "tags": [
+        "围观",
+        "看戏",
+        "爆米花"
+      ],
+      "path": "2D/png/128/emoji_u1f37f.png",
+      "sha256": "c342249fb8af3d4b00539006156a89c743cf7cc27ae73046bcee5b3ad51ab8da"
+    },
+    {
+      "id": "fluent_1f9cb",
+      "source": "fluent",
+      "name": "喝奶茶",
+      "tags": [
+        "奶茶",
+        "喝茶",
+        "珍珠"
+      ],
+      "path": "assets/Bubble tea/3D/bubble_tea_3d.png",
+      "sha256": "a641ba6510d10b00d861406412a3e72eecec2ad78b00dfbe570e441a54a22377"
+    },
+    {
+      "id": "noto_1f9cb",
+      "source": "noto",
+      "name": "喝奶茶",
+      "tags": [
+        "奶茶",
+        "喝茶",
+        "珍珠"
+      ],
+      "path": "2D/png/128/emoji_u1f9cb.png",
+      "sha256": "572f7c911a22fee34746720fe0f2886e0c5f1e4b19de068b2d2f86586cd35d5d"
+    },
+    {
+      "id": "fluent_1f363",
+      "source": "fluent",
+      "name": "寿司",
+      "tags": [
+        "吃饭",
+        "寿司",
+        "美食"
+      ],
+      "path": "assets/Sushi/3D/sushi_3d.png",
+      "sha256": "5992070c8e4af0af12643e16999606b891bfd5b49b0f8aa33e9bf9e7bba5ed68"
+    },
+    {
+      "id": "noto_1f363",
+      "source": "noto",
+      "name": "寿司",
+      "tags": [
+        "吃饭",
+        "寿司",
+        "美食"
+      ],
+      "path": "2D/png/128/emoji_u1f363.png",
+      "sha256": "b53f61dad587859eecb2ee8d8b44a0d8359f5415564d7e210772b6a0d7a3e092"
+    },
+    {
+      "id": "fluent_1f355",
+      "source": "fluent",
+      "name": "披萨",
+      "tags": [
+        "吃饭",
+        "披萨",
+        "美食"
+      ],
+      "path": "assets/Pizza/3D/pizza_3d.png",
+      "sha256": "beb2d1ac000003d96711ea8364815641442523285fa59007dd5b589059c74b9a"
+    },
+    {
+      "id": "noto_1f355",
+      "source": "noto",
+      "name": "披萨",
+      "tags": [
+        "吃饭",
+        "披萨",
+        "美食"
+      ],
+      "path": "2D/png/128/emoji_u1f355.png",
+      "sha256": "6e9339da5af40cbfbb04d87bd554d35f60dc9582ceffedcb7daa6c2e50e4d288"
+    },
+    {
+      "id": "fluent_1f354",
+      "source": "fluent",
+      "name": "汉堡",
+      "tags": [
+        "汉堡",
+        "吃饭",
+        "午饭"
+      ],
+      "path": "assets/Hamburger/3D/hamburger_3d.png",
+      "sha256": "5a078744b30da58e854ab7700c501180e0b11337c9d64e33b70585c8b98088a5"
+    },
+    {
+      "id": "noto_1f354",
+      "source": "noto",
+      "name": "汉堡",
+      "tags": [
+        "汉堡",
+        "吃饭",
+        "午饭"
+      ],
+      "path": "2D/png/128/emoji_u1f354.png",
+      "sha256": "dc600fda6321e1d43ce74dea0c386d7229122f2da7b556ae6f97bbf5d6b1ee75"
+    },
+    {
+      "id": "fluent_1f36a",
+      "source": "fluent",
+      "name": "饼干",
+      "tags": [
+        "饼干",
+        "下午茶",
+        "零食"
+      ],
+      "path": "assets/Cookie/3D/cookie_3d.png",
+      "sha256": "d3c5f5e2864d3178bf2033074c0cf679b067192fa9b5e1aa136267c7ac95d376"
+    },
+    {
+      "id": "noto_1f36a",
+      "source": "noto",
+      "name": "饼干",
+      "tags": [
+        "饼干",
+        "下午茶",
+        "零食"
+      ],
+      "path": "2D/png/128/emoji_u1f36a.png",
+      "sha256": "f7da005acccdec1a70edd7246a5e7766abc60974bc8bc076912d33e37e1591bb"
+    }
+  ]
+}

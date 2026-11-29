@@ -1,0 +1,6 @@
+{
+  "name": "dsh-companion-desktop-bridge",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "entry.mjs"
+}

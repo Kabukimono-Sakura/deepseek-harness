@@ -46,10 +46,12 @@
     "requireMention": true,
     "messageFormat": "array"
   },
-  "desktop": { "enabled": false, "plugin": "dsh-pet" },
+  "desktop": { "enabled": false, "plugin": "dsh-pet", "backend": "sdk-minimal" },
   "wechatMp": { "enabled": false, "accountName": "", "subjectType": "personal", "author": "", "mode": "draft-only" },
   "bilibili": {
     "enabled": false,
+    "nickname": "",
+    "uid": "",
     "plannedCapabilities": ["video-research", "dynamic-and-comment", "live-danmaku"],
     "liveRoomId": null
   }

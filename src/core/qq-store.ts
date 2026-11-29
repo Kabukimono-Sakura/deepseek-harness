@@ -46,6 +46,14 @@ export class QqStore {
     return this.#db.prepare("SELECT * FROM inbox WHERE state IN ('received','ready') ORDER BY created_at,rowid LIMIT 1").get() as InboxRow | undefined;
   }
   get(eventId: string): InboxRow | undefined { return this.#db.prepare('SELECT * FROM inbox WHERE event_id=?').get(eventId) as InboxRow | undefined; }
+  latestDeliveredText(conversationId: string): {eventId: string; receipt: string; text: string; deliveredAt: number} | undefined {
+    return this.#db.prepare(`SELECT inbox.event_id AS eventId, outbox.receipt, json_extract(outbox.payload,'$.text') AS text,
+      inbox.updated_at AS deliveredAt FROM outbox JOIN inbox ON inbox.event_id=outbox.event_id
+      WHERE inbox.conversation_id=? AND inbox.state='sent' AND outbox.state='sent' AND outbox.receipt IS NOT NULL
+        AND COALESCE(json_extract(outbox.payload,'$.text'),'')<>'这条任务已排队，Desktop 正在等待你处理上一项授权。'
+      ORDER BY inbox.updated_at DESC,inbox.rowid DESC,outbox.ordinal DESC LIMIT 1`).get(conversationId) as
+      {eventId: string; receipt: string; text: string; deliveredAt: number} | undefined;
+  }
   queueFriend(accountId:string,userId:string,flag:string):void { this.#db.prepare("INSERT OR IGNORE INTO friend_requests VALUES(?,?,?,?,'queued',?)").run(JSON.stringify([accountId,flag]),accountId,userId,flag,Date.now()); }
   nextFriend():FriendRow|undefined {return this.#db.prepare("SELECT * FROM friend_requests WHERE state='queued' ORDER BY rowid LIMIT 1").get() as FriendRow|undefined;}
   friendState(id:string,state:string):void {this.#db.prepare('UPDATE friend_requests SET state=?,updated_at=? WHERE id=?').run(state,Date.now(),id);}

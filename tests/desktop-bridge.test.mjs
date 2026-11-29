@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname,resolve} from 'node:path';
+import {createBridge,authorized,assistantText,taskOutcome} from '../src/desktop/bridge.mjs';
+const token='test-token-'.repeat(8);
+test('Desktop bridge rejects browsers and unauthenticated calls, deduplicates durable requests',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'desktop-test-'));let prompts=0;
+  let requestId;
+  const workspace={id:'project',title:'Deepseek Harness',sessionIds:[],async attachSession(id){if(!this.sessionIds.includes(id))this.sessionIds.push(id);}};
+  const optionsForBridge={root,token,port:0,workspaceRegistry:{archivedSessionIds:[],async create(path){assert.equal(path,root);return workspace;}}};
+  const controller={create:async request=>{assert.deepEqual(request,{workspaceId:workspace.id});return {sessionId:'shared-desktop'};},rename:async()=>{},state:async()=>({cursor:4}),prompt:async request=>{prompts++;requestId=request.requestId;},wait:async()=>({reason:'idle',state:{cursor:8},output:{records:[]}}),events:async()=>({records:[{event:{type:'user/message',data:{source:{rpcId:requestId}}}},{event:{type:'assistant/message',seq:6,data:{message:{content:[{type:'text',text:'verified'}]}}}},{event:{type:'turn/end',data:{reason:{kind:'completed'}}}}]})};
+  let bridge=createBridge(controller,optionsForBridge);let address=await bridge.listen();
+  t.after(async()=>{await bridge.close();assert.equal(dirname(resolve(root)),resolve(tmpdir()));rmSync(root,{recursive:true,force:true});});
+  const request=(path,options={})=>fetch('http://127.0.0.1:'+address.port+path,options);
+  assert.equal((await request('/health')).status,403);
+  assert.equal((await request('/health',{headers:{Authorization:'Bearer '+token,Origin:'https://evil.example'}})).status,403);
+  const id='a'.repeat(64),body=JSON.stringify({id,prompt:'read only'}),options={method:'POST',headers:{Authorization:'Bearer '+token},body};
+  assert.equal((await request('/jobs',options)).status,202);
+  await new Promise(r=>setTimeout(r,30));
+  assert.equal((await request('/jobs',options)).status,200);
+  const result=await (await request('/jobs/'+id,{headers:{Authorization:'Bearer '+token}})).json();
+  assert.equal(result.result,'verified');assert.equal(result.prompt,undefined);assert.equal(prompts,1);
+  assert.equal((await request('/jobs',{...options,body:JSON.stringify({id,prompt:'different command'})})).status,409);
+  await bridge.close();bridge=createBridge(controller,optionsForBridge);address=await bridge.listen();
+  const health=await (await request('/health',{headers:{Authorization:'Bearer '+token}})).json();
+  assert.equal(health.sessionId,'shared-desktop');
+  assert.deepEqual(health.workspace,{title:'Deepseek Harness',sessionAttached:true});
+  assert.equal((await request('/jobs',options)).status,200);assert.equal(prompts,1);
+});
+test('assistant output uses the newest actual response and auth compares full bearer value',()=>{
+  assert.equal(authorized('Bearer '+token,token),true);assert.equal(authorized('Bearer wrong',token),false);
+  assert.equal(assistantText({output:{records:[{event:{seq:1,data:{message:{content:[{type:'text',text:'old'}]}}}},{event:{seq:2,data:{message:{content:[{type:'text',text:'new'}]}}}}]}}),'new');
+});
+test('completion belongs to the admitted request, never to later Desktop input or failed turns',()=>{
+  const user=id=>({event:{type:'user/message',data:{source:{kind:'user',rpcId:id}}}});
+  const answer=text=>({event:{type:'assistant/message',seq:1,data:{message:{content:[{type:'text',text}]}}}});
+  const end=kind=>({event:{type:'turn/end',data:{reason:{kind}}}});
+  assert.equal(taskOutcome([user('ours'),answer('ours'),end('completed'),user('other'),answer('other'),end('completed')],'ours').result,'ours');
+  assert.equal(taskOutcome([user('ours'),answer('partial'),end('failed')],'ours').status,'uncertain');
+  assert.equal(taskOutcome([user('other'),answer('other'),end('completed')],'ours').status,'uncertain');
+  assert.equal(taskOutcome([user('ours'),{event:{type:'user/message',data:{source:{kind:'time-context'}}}},answer('done'),end('completed')],'ours').status,'completed');
+});

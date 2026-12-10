@@ -2,7 +2,7 @@ import {existsSync,mkdirSync,readFileSync,readdirSync,renameSync,unlinkSync,writ
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {projectRoot} from './project-env.mjs';
-import {chooseStickers,readCatalog} from './companion-stickers.mjs';
+import {chooseStickers,readCatalog,stickerConcept} from './companion-stickers.mjs';
 
 const pendingStates=new Set(['received','processing','ready','sending']);
 const lifetime=45_000;
@@ -103,7 +103,7 @@ export function stickerReply(count,{root=projectRoot,catalog}={}){
   const seen=new Set();
   const ids=[];
   for(const item of ordered){
-    const concept=item.source?item.id.split('_')[1]:item.id;
+    const concept=stickerConcept(item.id);
     if(seen.has(concept))continue;
     seen.add(concept);
     ids.push(item.id);

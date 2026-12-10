@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { projectRoot, projectEnvironment, requireSupportedNode } from './project-env.mjs';
 import { patchPetStorage } from './patch-pet-storage.mjs';
 import { patchPetChat } from './patch-pet-chat.mjs';
+import { patchPetInteractions } from './patch-pet-interactions.mjs';
 
 async function run(args) {
   const child = spawn(process.execPath, args, { cwd: projectRoot, env: projectEnvironment(), stdio: 'inherit', windowsHide: true });
@@ -28,6 +29,7 @@ try {
     '--store-dir', join(projectRoot, '.cache/pnpm-store'), '--cache-dir', join(projectRoot, '.cache/pnpm')]);
   patchPetStorage();
   patchPetChat();
+  patchPetInteractions();
   const petHome = join(projectRoot, '.dsh/dsh-pet');
   mkdirSync(petHome, { recursive: true });
   const config = join(petHome, 'main-config.jsonc');

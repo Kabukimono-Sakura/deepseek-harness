@@ -1,6 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { PetClient, PetPresenter } from '../src/channels/pet.ts';
+
+test('desktop sling reflects off all four edges and places the pig away from its anchor', () => {
+  const context = {};
+  runInNewContext(readFileSync(new URL('../src/pet/companion-sling-physics.js',import.meta.url),'utf8'),context);
+  const {step,randomPig} = context.CompanionSlingPhysics;
+  const bounds = {width:1200,height:800};
+  const cases = [
+    [{x:22,y:300,vx:-500,vy:0},'x',20,'vx',1],
+    [{x:1178,y:300,vx:500,vy:0},'x',1180,'vx',-1],
+    [{x:400,y:22,vx:0,vy:-500},'y',20,'vy',1],
+    [{x:400,y:778,vx:0,vy:500},'y',780,'vy',-1],
+  ];
+  for (const [start, axis, edge, velocity, sign] of cases) {
+    const ball = step({...start,r:20},.01,bounds);
+    assert.equal(ball[axis],edge);
+    assert.equal(Math.sign(ball[velocity]),sign);
+  }
+  const anchor = {x:55,y:90};
+  const nearOneCorner = randomPig(bounds,anchor,()=>0);
+  assert.ok(Math.hypot(nearOneCorner.x-anchor.x,nearOneCorner.y-anchor.y)>260);
+  const another = randomPig(bounds,anchor,()=>.5);
+  assert.notEqual(another.x,nearOneCorner.x);
+  assert.ok(another.y>86 && another.y<bounds.height-50);
+});
 
 function fixture() {
   const calls = [];

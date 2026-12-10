@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+  <link rel="stylesheet" href="./companion-desktop-sling.css">
+  <title>大肥鱼弹弓</title>
+</head>
+<body>
+  <canvas id="desktop" aria-label="拖住大肥鱼然后松手发射。"></canvas>
+  <div id="controls">
+    <span id="tip" role="status">拖住大肥鱼，松手发射</span>
+    <button type="button" id="again">重来</button>
+    <button type="button" id="exit">退出</button>
+  </div>
+  <script src="./companion-sling-physics.js"></script>
+  <script src="./companion-desktop-sling.js"></script>
+</body>
+</html>

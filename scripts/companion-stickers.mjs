@@ -42,6 +42,12 @@ export function validImageUrl(value){
 export function validDisplayUrl(value){
   try{const url=new URL(value);return url.origin===site&&url.pathname.startsWith('/submissions/large/')&&!url.username&&!url.password&&!url.search&&!url.hash;}catch{return false;}
 }
+function originalMirror(item){
+  if(!/^[0-9a-f]{64}$/i.test(item.sha256??''))return null;
+  const path=new URL(item.imageUrl).pathname;
+  const match=/^\/lmy414\/ai-girl-stickers\/([a-z0-9._-]+)\/(.+)$/i.exec(path);
+  return match?('https://cdn.jsdelivr.net/gh/lmy414/ai-girl-stickers@'+match[1]+'/'+match[2]):null;
+}
 export async function refreshCatalog(){
   mkdirSync(folder,{recursive:true});
   const first=await getJson(site+'/open-api/v1/works/page/1.json');
@@ -59,13 +65,19 @@ export async function refreshCatalog(){
   writeFileSync(temp,JSON.stringify({fetchedAt:new Date().toISOString(),source:site,items}));renameSync(temp,catalogPath);
   return items.length;
 }
-export function chooseStickers(catalog,query){
+export function stickerConcept(id){
+  return id.replace(/^(?:fluent|noto)_/,'');
+}
+export function chooseStickers(catalog,query,{recentIds=[]}={}){
+  const recent=new Set([...recentIds].map(stickerConcept));
   const groups=new Map();
   for(const item of catalog){
     if(!item.source&&item.characterId!=='deepseek')continue;
     const source=item.source??'original';
     const group=groups.get(source)??[];
-    group.push({item,score:relevance(query,[item.name,item.description,item.tags?.join(' ')].join(' '))+Math.random()});
+    const score=relevance(query,[item.name,item.description,item.tags?.join(' ')].join(' '))
+      +Math.random()-(recent.has(stickerConcept(item.id))?3:0);
+    group.push({item,score});
     groups.set(source,group);
   }
   const ranked=[...groups.values()].map(group=>group.sort((a,b)=>b.score-a.score));
@@ -96,8 +108,9 @@ export async function stickerFile(catalog,id){
   };
   if(!existsSync(path)){
     const sources=[{url:item.imageUrl,variant:'original'}];
-    if(fixed)sources.push({url:fixed.mirrorUrl,variant:'mirror'});
-    else if(validDisplayUrl(item.displayUrl))sources.push({url:item.displayUrl,variant:'display'});
+    const mirror=fixed?.mirrorUrl??originalMirror(item);
+    if(mirror)sources.unshift({url:mirror,variant:'mirror'});
+    if(!fixed&&validDisplayUrl(item.displayUrl))sources.push({url:item.displayUrl,variant:'display'});
     let downloaded=false;
     for(const source of sources){
       const part=path+'.'+randomUUID()+'.part';

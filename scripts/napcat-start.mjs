@@ -1,9 +1,10 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, openSync, closeSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createConnection } from 'node:net';
 import { projectRoot, projectEnvironment } from './project-env.mjs';
 import {isExpectedProcess} from './process-identity.mjs';
+import {openServiceLogs} from './service-logs.mjs';
 
 if (process.platform !== 'win32') throw new Error('This launcher supports Windows only.');
 const runtime = join(projectRoot, '.runtime/napcat-node-v4.18.41');
@@ -30,8 +31,7 @@ const profile = join(projectRoot, 'data/napcat/profile');
 const roaming = join(profile, 'AppData/Roaming');
 const local = join(profile, 'AppData/Local');
 for (const path of [profile, roaming, local, join(projectRoot, 'tmp')]) mkdirSync(path, { recursive: true });
-const stdout = openSync(join(projectRoot, 'tmp/napcat.stdout.log'), 'a');
-const stderr = openSync(join(projectRoot, 'tmp/napcat.stderr.log'), 'a');
+const logs = openServiceLogs('napcat');
 // Keep this child profile local; never change the user's global Windows settings.
 const env = { ...projectEnvironment(), USERPROFILE: profile, APPDATA: roaming, LOCALAPPDATA: local,
   NAPCAT_WORKDIR: join(projectRoot, 'data/napcat') };
@@ -40,8 +40,8 @@ delete env.DEEPSEEK_API_KEY;
 delete env.ONEBOT_ACCESS_TOKEN;
 try {
   const child = spawn(executable, [join(runtime, 'index.js')], { cwd: runtime, env,
-    windowsHide: true, detached: true, stdio: ['ignore', stdout, stderr] });
+    windowsHide: true, detached: true, stdio: ['ignore', logs.stdout, logs.stderr] });
   await new Promise((resolve, reject) => { child.once('spawn', resolve); child.once('error', reject); });
   writeFileSync(pidFile, String(child.pid)); child.unref();
-} finally { closeSync(stdout); closeSync(stderr); }
+} finally { logs.close(); }
 console.log('NapCat launch requested. Complete QQ authentication in its local WebUI.');

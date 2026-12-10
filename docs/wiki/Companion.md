@@ -18,6 +18,8 @@ The owner can explicitly ask in private chat to change the companion's avatar. T
 
 The model returns a structured plan of text bubbles and catalog sticker IDs. The bridge records each bubble separately with its delivery receipt. Confirmed bubbles are not repeated after reconnect, and an ambiguous delivery stops that sequence. New user input supersedes remaining old bubbles. A brief input settling period lets successive short messages become one response context while preserving each received message in the archive.
 
+Everyday chat aims for one or two short text bubbles of about ten Chinese characters each. A relevant sticker can carry the whole reaction or accompany a short line, and short bubbles use shorter send intervals. Sticker ranking lowers the priority of reactions recently delivered in the same conversation, including equivalent Fluent and Noto variants. Detailed answers and computer-task replies can use full-length text.
+
 Every model turn uses the private persona, current Shanghai time, recent conversation and relevant older records from SQLite. Chinese character bigrams provide lightweight retrieval without an embedding service. The underlying archive is not truncated when the context budget is reached. Separate conversations never share retrieved history. Delivered, skipped, uncertain and synthetic proactive messages remain distinguishable. Optional self-observations carry the source event and remain revisable, rather than becoming unquestionable facts.
 
 Companion mode creates a fresh DSH session per turn using this archived context. A failed turn does not permanently block later turns; an uncertain send is still never retried automatically. This differs from legacy session-resume mode. The current retriever is an initial implementation: it does not guarantee perfect recall of every archived detail and does not yet provide a memory editor or deletion UI.
@@ -34,6 +36,6 @@ Companion mode accepts QQ image segments and uses the official `deepseek-flash` 
 
 The runtime currently offers text, images, scoped retrieval and proactive contact. It does not yet browse videos, read books, play games, process voice, or manage Bilibili/WeChat. Interest details can emerge in conversations, but independent exploration of outside content needs subsequent tools. Private QQ conversations are not projected onto the desktop pet.
 
-If the original GitHub image host is unavailable, the downloader tries the same site's published display image. Original files are checked against the catalog SHA256; display variants are format/size checked and retain a local checksum and source URL. Variants are not incorrectly compared with the original file's hash.
+For images with a catalog SHA256, the downloader can use a GitHub content mirror and verifies the original image bytes against that hash. It also supports the original pack's published display variants, which are checked for format and size and retain their own local checksum and source URL.
 
 For a graceful Windows stop, write the current `nonce` from `data/qq-bridge.lock.json` to `data/qq-stop.json` as JSON. The bridge finishes generation, preserves any unsent reply, closes its connection and releases its lock. Restart with the normal QQ command. Do not force a restart during an active send.

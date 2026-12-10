@@ -42,10 +42,10 @@ export async function handleQqApproval(conversation,text,{settings,store,desktop
 }
 
 export class DesktopClient{
-  constructor({root=projectRoot,fetchImpl=fetch}={}){this.root=root;this.fetch=fetchImpl;}
+  constructor({root=projectRoot,fetchImpl=fetch,timeoutMs=8000}={}){this.root=root;this.fetch=fetchImpl;this.timeoutMs=timeoutMs;}
   async request(path,body){
     const token=readFileSync(join(this.root,'data/desktop/bridge-token'),'utf8').trim();
-    const response=await this.fetch('http://127.0.0.1:3848'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(8000)});
+    const response=await this.fetch('http://127.0.0.1:3848'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(this.timeoutMs)});
     if(!response.ok)throw Object.assign(new Error('Desktop bridge HTTP '+response.status),{status:response.status});
     return response.json();
   }

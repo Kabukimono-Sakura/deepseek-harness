@@ -54,6 +54,13 @@ export class QqStore {
       ORDER BY inbox.updated_at DESC,inbox.rowid DESC,outbox.ordinal DESC LIMIT 1`).get(conversationId) as
       {eventId: string; receipt: string; text: string; deliveredAt: number} | undefined;
   }
+  recentStickerIds(conversationId: string): Set<string> {
+    const rows = this.#db.prepare(`SELECT json_extract(outbox.payload,'$.stickerId') AS id
+      FROM (SELECT event_id FROM inbox WHERE conversation_id=? ORDER BY created_at DESC,rowid DESC LIMIT 10) recent
+      JOIN outbox ON outbox.event_id=recent.event_id
+      WHERE outbox.state='sent' AND outbox.receipt IS NOT NULL AND json_type(outbox.payload,'$.stickerId')='text'`).all(conversationId) as {id: string}[];
+    return new Set(rows.map(row => row.id));
+  }
   queueFriend(accountId:string,userId:string,flag:string):void { this.#db.prepare("INSERT OR IGNORE INTO friend_requests VALUES(?,?,?,?,'queued',?)").run(JSON.stringify([accountId,flag]),accountId,userId,flag,Date.now()); }
   nextFriend():FriendRow|undefined {return this.#db.prepare("SELECT * FROM friend_requests WHERE state='queued' ORDER BY rowid LIMIT 1").get() as FriendRow|undefined;}
   friendState(id:string,state:string):void {this.#db.prepare('UPDATE friend_requests SET state=?,updated_at=? WHERE id=?').run(state,Date.now(),id);}

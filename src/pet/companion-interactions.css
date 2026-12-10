@@ -1,0 +1,55 @@
+.dsh-companion-panel {
+  position: fixed;
+  z-index: 2147482900;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fffaf8;
+  color: #302844;
+  border: 1px solid #e2cfe5;
+  border-radius: 17px;
+  box-shadow: 0 8px 20px #39294b38;
+  font: 13px/1.45 'Microsoft YaHei UI', sans-serif;
+}
+.dsh-companion-panel header, .dsh-companion-panel footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.dsh-companion-panel strong {
+  font-family: var(--dsh-pet-font-family, 'Microsoft YaHei UI', sans-serif);
+  font-size: 17px;
+  letter-spacing: .02em;
+}
+.dsh-companion-panel button {
+  flex: none;
+  border: 1px solid #e2cfe5;
+  border-radius: 8px;
+  color: #65427e;
+  background: #f8eff9;
+  padding: 4px 9px;
+  font: inherit;
+  cursor: pointer;
+}
+.dsh-companion-panel button:hover { background: #efdcf0; }
+.dsh-companion-panel button:focus-visible, .dsh-companion-panel canvas:focus-visible, .dsh-companion-body:focus-visible {
+  outline: 2px solid #8d68be;
+  outline-offset: 2px;
+}
+.dsh-companion-panel .companion-close { font-size: 18px; line-height: 1; padding: 3px 8px 5px; }
+.dsh-companion-body {
+  color: #322a3f;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 5px 6px 3px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font-size: 14px;
+  line-height: 1.65;
+}

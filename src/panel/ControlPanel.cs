@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-internal sealed class ControlPanel : Form
+internal sealed partial class ControlPanel : Form
 {
     private readonly string root = AppDomain.CurrentDomain.BaseDirectory;
     private readonly Label qqState = new Label(), petState = new Label(), notice = new Label();
@@ -19,51 +19,12 @@ internal sealed class ControlPanel : Form
     private bool busy, refreshing, exiting;
     private Button qqOn, qqOff, petOn, petOff, greet;
     private string lastWarning = "";
-    private readonly Color ink = Color.FromArgb(67, 42, 56), pink = Color.FromArgb(195, 83, 132);
+    private readonly Color ink = Color.FromArgb(31, 40, 61), pink = Color.FromArgb(83, 66, 177);
 
     public ControlPanel()
     {
         SuspendLayout();
-        Text = "Deepseek Harness 控制面板";
-        ClientSize = new Size(760, 590); MinimumSize = new Size(776, 629);
-        FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
-        StartPosition = FormStartPosition.CenterScreen; AutoScaleMode = AutoScaleMode.None;
-        Font = new Font("Microsoft YaHei UI", 16F, FontStyle.Regular, GraphicsUnit.Pixel); ForeColor = ink;
-        BackColor = Color.FromArgb(255, 246, 250); Icon = SystemIcons.Application;
-        Label title = LabelAt(this, "Deepseek Harness", 24, 20, 650, 38);
-        title.Font = new Font(Font.FontFamily, 26F, FontStyle.Bold, GraphicsUnit.Pixel);
-        LabelAt(this, "Elysia的粉色大肥鱼 · 本机控制面板", 27, 66, 680, 25).ForeColor = Color.FromArgb(125, 92, 109);
-
-        Panel qq = Card(24, 108, 712, 156);
-        LabelAt(qq, "QQ 聊天", 18, 12, 260, 28).Font = new Font(Font.FontFamily, 18F, FontStyle.Bold, GraphicsUnit.Pixel);
-        AddState(qq, qqState, 18, 44, "正在检查 QQ 状态…");
-        LabelAt(qq, "停用会关闭自动回复与主动消息，保留 QQ 登录。", 18, 71, 670, 23).ForeColor = Color.DimGray;
-        qqOn = ActionButton(qq, "启用 QQ", 18, 106, "qq-start");
-        qqOff = ActionButton(qq, "停用 QQ", 144, 106, "qq-stop");
-        ActionButton(qq, "扫码登录", 270, 106, "login");
-        greet = ActionButton(qq, "测试打招呼", 396, 106, "greet");
-        greet.Width = 138; greet.Enabled = false;
-
-        Panel pet = Card(24, 280, 712, 132);
-        LabelAt(pet, "桌宠", 18, 10, 260, 28).Font = new Font(Font.FontFamily, 18F, FontStyle.Bold, GraphicsUnit.Pixel);
-        AddState(pet, petState, 18, 41, "正在检查桌宠状态…");
-        LabelAt(pet, "关闭时隐藏桌宠，显示服务留在后台待机。", 290, 46, 400, 40).ForeColor = Color.DimGray;
-        petOn = ActionButton(pet, "打开桌宠", 18, 87, "pet-start");
-        petOff = ActionButton(pet, "关闭桌宠", 144, 87, "pet-stop");
-
-        ActionButton(this, "全部启用", 24, 430, "all-start");
-        ActionButton(this, "全部停用", 150, 430, "all-stop");
-        Button bili = PlainButton(this, "B 站账号", 267, 430); bili.Width = 99;
-        bili.Click += delegate { ShowBiliAccount(); };
-        Button logs = PlainButton(this, "查看日志", 372, 430); logs.Click += delegate { OpenFolder("tmp"); };
-        Button folder = PlainButton(this, "项目文件夹", 498, 430); folder.Click += delegate { OpenFolder(""); };
-        Button exit = PlainButton(this, "退出面板", 624, 430); exit.Width = 112;
-        exit.Click += delegate { exiting = true; Close(); };
-
-        notice.SetBounds(24, 486, 712, 55); notice.BackColor = Color.FromArgb(250, 230, 239);
-        notice.Padding = new Padding(12, 8, 8, 4); notice.Text = "准备就绪。所有数据保存在当前项目文件夹。";
-        Controls.Add(notice);
-        LabelAt(this, "关闭窗口会收进托盘；退出面板也不会停止已运行的服务。", 24, 553, 710, 25).ForeColor = Color.DimGray;
+        BuildInterface();
 
         tray.Icon = Icon; tray.Text = "Deepseek Harness 控制面板"; tray.Visible = true;
         ContextMenuStrip menu = new ContextMenuStrip();
@@ -74,28 +35,25 @@ internal sealed class ControlPanel : Form
         Shown += async delegate { poll.Start(); await RefreshStatus(); };
         FormClosing += delegate(object sender, FormClosingEventArgs e) {
             if (!exiting && e.CloseReason == CloseReason.UserClosing) { e.Cancel = true; Hide(); }
-            else { poll.Stop(); tray.Visible = false; tray.Dispose(); }
+            else { poll.Stop(); logView.Stop(); tray.Visible = false; tray.Dispose(); }
         };
         ResumeLayout(false);
     }
     private void Restore() { Show(); WindowState = FormWindowState.Normal; Activate(); }
-    private Panel Card(int x, int y, int w, int h) {
-        Panel panel = new Panel(); panel.SetBounds(x, y, w, h); panel.BackColor = Color.White; Controls.Add(panel); return panel;
-    }
     private Label LabelAt(Control parent, string text, int x, int y, int width, int height) {
         Label label = new Label(); label.Text = text; label.SetBounds(x, y, width, height); parent.Controls.Add(label); return label;
     }
-    private void AddState(Control parent, Label label, int x, int y, string text) {
-        label.Text = text; label.SetBounds(x, y, 670, 25); label.ForeColor = Color.DimGray; parent.Controls.Add(label);
-    }
     private Button PlainButton(Control parent, string text, int x, int y) {
         Button button = new Button(); button.Text = text; button.SetBounds(x, y, 112, 36);
-        button.FlatStyle = FlatStyle.Flat; button.FlatAppearance.BorderColor = Color.FromArgb(224, 187, 204);
+        button.FlatStyle = FlatStyle.Flat; button.FlatAppearance.BorderColor = Color.FromArgb(211, 218, 232);
         button.BackColor = Color.White; button.ForeColor = ink; button.Cursor = Cursors.Hand; parent.Controls.Add(button); return button;
     }
     private Button ActionButton(Control parent, string text, int x, int y, string command) {
         Button button = PlainButton(parent, text, x, y); actions.Add(button);
-        if (command.EndsWith("start")) { button.BackColor = pink; button.ForeColor = Color.White; button.FlatAppearance.BorderSize = 0; }
+        if (command.EndsWith("start")) {
+            button.BackColor = pink; button.ForeColor = Color.White; button.FlatAppearance.BorderSize = 0;
+            button.EnabledChanged += delegate { button.BackColor = button.Enabled ? pink : surface; };
+        }
         button.Click += async delegate { await RunAction(command); }; return button;
     }
     private void OpenFolder(string name) {
@@ -121,9 +79,10 @@ internal sealed class ControlPanel : Form
         }
     }
     private string Value(Dictionary<string, object> data, string key) { object value; return data.TryGetValue(key, out value) ? Convert.ToString(value) : ""; }
-    private void ShowBiliAccount() {
+    private async Task ShowBiliAccount() {
         Dictionary<string,object> mode;
-        try { mode = Call("bili-mode"); } catch(Exception error) { notice.Text=error.Message; return; }
+        try { mode = await Task.Run(()=>Call("bili-mode")); } catch(Exception error) { notice.Text=error.Message; return; }
+        if (IsDisposed) return;
         bool hasApp=String.Equals(Value(mode,"hasApp"),"True",StringComparison.OrdinalIgnoreCase);
         using(Form dialog = new Form()) {
             dialog.Text = "B 站账号管理"; dialog.StartPosition = FormStartPosition.CenterParent;
@@ -197,18 +156,31 @@ internal sealed class ControlPanel : Form
         try {
             Dictionary<string, object> data = await Task.Run(() => Call("status"));
             if(IsDisposed) return;
+            if (!Value(data,"ok").Equals("True", StringComparison.OrdinalIgnoreCase)) throw new Exception(Value(data,"message"));
             ApplyStatus(data);
-        } catch (Exception error) { if(!IsDisposed) notice.Text = error.Message; }
+        } catch (Exception error) {
+            if(!IsDisposed) {
+                statusUpdated.Text = "状态更新失败";
+                statusUpdated.ForeColor = warningColor;
+                notice.Text = error.Message;
+            }
+        }
         finally { refreshing = false; }
     }
     private void ApplyStatus(Dictionary<string, object> data) {
-            string qq = Value(data,"qq"), pet = Value(data,"pet");
+            string qq = Value(data,"qq"), pet = Value(data,"pet"), desktop = Value(data,"desktop");
             string warning = Value(data,"accountWarning");
             if(warning.Length > 0) { notice.Text = warning; if(warning != lastWarning) { lastWarning = warning; tray.ShowBalloonTip(10000,"QQ 账号不匹配",warning,ToolTipIcon.Error); MessageBox.Show(this,warning,"QQ 账号不匹配",MessageBoxButtons.OK,MessageBoxIcon.Warning); } } else { lastWarning = ""; }
-            qqState.Text = qq == "connected" ? "● 聊天已启用 · 已连接 · QQ " + Value(data,"accountId") : qq == "waiting" ? "● 聊天已启用，等待登录或重连" : qq == "starting" ? "● 正在启动 / 等待状态更新" : "○ QQ 聊天已停用";
-            qqState.ForeColor = qq == "connected" ? Color.FromArgb(48,130,92) : Color.FromArgb(141,106,69);
-            petState.Text = pet == "shown" ? "● 桌宠已打开" : pet == "hidden" ? "○ 桌宠已关闭，服务待机" : "○ 桌宠未启动";
-            petState.ForeColor = pet == "shown" ? Color.FromArgb(48,130,92) : Color.DimGray;
+            string account = Value(data,"accountId");
+            SetBadge(qqState, warning.Length > 0 ? "账号异常" : qq == "connected" ? "已连接" : qq == "waiting" ? "等待登录或重连" : qq == "starting" ? "正在启动" : "已停用",
+                qq == "connected" && warning.Length == 0, warning.Length > 0 || qq == "starting" || qq == "waiting");
+            qqDetail.Text = (account.Length > 0 ? "已核验 QQ " + (account.Length > 4 ? "…" + account.Substring(account.Length-4) : account) : "尚未核验 QQ 账号") +
+                (Value(data,"napcat") == "True" ? "  ·  NapCat 在线" : "  ·  NapCat 未启动");
+            SetBadge(petState, pet == "shown" ? "正在显示" : pet == "hidden" ? "后台待机" : "未启动", pet == "shown", false);
+            petDetail.Text = pet=="shown" ? "可以从桌宠右键菜单进入对话。" : pet=="hidden" ? "显示服务待机，可以快速恢复桌宠。" : "打开桌宠会一并启动显示服务。";
+            SetBadge(desktopState, desktop == "ready" ? "桥接已就绪" : desktop == "offline" ? "桥接未连接" : "未启用", desktop == "ready", desktop == "offline");
+            statusUpdated.Text = "更新于 " + DateTime.Now.ToString("HH:mm:ss");
+            statusUpdated.ForeColor = muted;
             if(!busy) { greet.Enabled = qq == "connected" && Value(data,"accountId").Length > 0 && warning.Length == 0; qqOn.Enabled = qq == "stopped"; qqOff.Enabled = qq != "stopped"; petOn.Enabled = pet != "shown"; petOff.Enabled = pet == "shown"; }
     }
     [STAThread]
@@ -216,25 +188,57 @@ internal sealed class ControlPanel : Form
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         if (Array.IndexOf(args,"--self-test") >= 0) {
             using(ControlPanel form = new ControlPanel()) {
-                Directory.CreateDirectory(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"tmp"));
-                File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"tmp","panel-self-test.json"),"{\"ok\":true,\"actions\":"+form.actions.Count+"}");
+                string tmp = Path.Combine(form.root, "tmp");
+                Directory.CreateDirectory(tmp);
+                try { form.VerifyCardHeadings(); }
+                catch (InvalidOperationException error) {
+                    File.WriteAllText(Path.Combine(tmp, "panel-self-test.json"), new JavaScriptSerializer().Serialize(new { ok = false, error = error.Message }));
+                    form.tray.Visible = false; form.tray.Dispose();
+                    Environment.ExitCode = 1;
+                    return;
+                }
+                bool logFiltersOk = form.logView.VerifyFilters(Path.Combine(tmp, "panel-test-" + Guid.NewGuid().ToString("N") + ".log"));
+                bool ok = form.actions.Count == 8 && logFiltersOk;
+                File.WriteAllText(Path.Combine(tmp,"panel-self-test.json"),"{\"ok\":"+(ok?"true":"false")+",\"actions\":"+form.actions.Count+",\"logFilters\":"+(logFiltersOk?"true":"false")+"}");
                 if(File.Exists(Path.Combine(form.root,".tools","node","node.exe"))) {
                     form.ApplyStatus(form.Call("status"));
+                }
+                if (Array.IndexOf(args,"--capture") >= 0) {
                     form.Show(); Application.DoEvents(); form.PerformLayout();
-                    using(Bitmap preview = new Bitmap(form.Width,form.Height)) {
-                        form.DrawToBitmap(preview,new Rectangle(0,0,form.Width,form.Height));
-                        preview.Save(Path.Combine(form.root,"tmp","panel-preview.png"),System.Drawing.Imaging.ImageFormat.Png);
-                    }
+                    form.SavePreview("panel-preview.png");
+                    Size normal = form.Size;
+                    form.Width = form.MinimumSize.Width;
+                    form.PerformLayout();
+                    form.SavePreview("panel-narrow-preview.png");
+                    form.Size = normal;
+                    form.SelectPage(true);
+                    DateTime until = DateTime.UtcNow.AddMilliseconds(900);
+                    while(DateTime.UtcNow < until) { Application.DoEvents(); Thread.Sleep(15); }
+                    form.SavePreview("panel-logs-preview.png");
                     form.exiting = true; form.Close();
                 }
                 form.tray.Visible = false; form.tray.Dispose();
-                Environment.ExitCode = form.actions.Count == 8 ? 0 : 1;
+                Environment.ExitCode = ok ? 0 : 1;
             } return;
         }
         bool created;
-        using(Mutex mutex = new Mutex(true,"Local\\DeepseekHarnessControlPanel",out created)) {
-            if(!created) { MessageBox.Show("面板已经打开，可以从任务栏或系统托盘恢复。","Deepseek Harness"); return; }
-            Application.Run(new ControlPanel());
+        using(var show = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\DeepseekHarnessPanelShow"))
+        using(var mutex = new Mutex(true, @"Local\DeepseekHarnessControlPanel", out created)) {
+            if (!created) { show.Set(); return; }
+            using (var form = new ControlPanel()) {
+                RegisteredWaitHandle wake = ThreadPool.RegisterWaitForSingleObject(show, delegate {
+                    if (form.IsHandleCreated && !form.IsDisposed) {
+                        try { form.BeginInvoke(new Action(form.Restore)); } catch (InvalidOperationException) {}
+                    }
+                }, null, Timeout.Infinite, false);
+                try { Application.Run(form); } finally { wake.Unregister(null); }
+            }
+        }
+    }
+    private void SavePreview(string filename) {
+        using(var preview = new Bitmap(Width,Height)) {
+            DrawToBitmap(preview,new Rectangle(0,0,Width,Height));
+            preview.Save(Path.Combine(root,"tmp",filename),System.Drawing.Imaging.ImageFormat.Png);
         }
     }
 }

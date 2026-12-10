@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { projectRoot, projectEnvironment, requireSupportedNode } from './project-env.mjs';
 import { patchPetChat } from './patch-pet-chat.mjs';
+import { patchPetInteractions } from './patch-pet-interactions.mjs';
 
 try {
   requireSupportedNode();
@@ -11,7 +12,10 @@ try {
   const cli = join(projectRoot, '.runtime/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js');
   if (!existsSync(cli)) throw new Error('DSH is not installed. Run npm run runtime:install first.');
   const args = process.argv.slice(2);
-  if (!args.length || args[0] === 'web' || (args[0] === '--profile' && args[1] === 'web')) patchPetChat();
+  if (!args.length || args[0] === 'web' || (args[0] === '--profile' && args[1] === 'web')) {
+    patchPetChat();
+    patchPetInteractions();
+  }
   const child = spawn(process.execPath, [cli, ...(args.length ? args : ['web', '--no-open'])], {
     cwd: projectRoot, env: projectEnvironment(), stdio: 'inherit', windowsHide: true,
   });

@@ -1,4 +1,4 @@
-import {existsSync,readFileSync,writeFileSync,mkdirSync,openSync,closeSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawn,execFile} from 'node:child_process';
@@ -11,6 +11,7 @@ import {checkAccount} from './qq-account-guard.mjs';
 import {accountCommand} from './bilibili-account.mjs';
 import {DesktopClient,desktopEnabled as usesDesktopHost} from './desktop-client.mjs';
 import {homedir} from 'node:os';
+import {openServiceLogs,panelLog} from './service-logs.mjs';
 const exec=promisify(execFile);
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const local=name=>join(projectRoot,name);
@@ -28,16 +29,18 @@ async function petRequest(path,body){
   if(!response.ok)throw new Error('桌宠服务暂时不可用');
   const value=await response.json();if(value.ok===false)throw new Error('桌宠设置未成功，请查看日志');return value;
 }
-function launch(script,args=[],name='dashboard-child'){
+function launch(script,args,name){
   mkdirSync(local('tmp'),{recursive:true});
-  const out=openSync(local('tmp/'+name+'.stdout.log'),'a'),err=openSync(local('tmp/'+name+'.stderr.log'),'a');
-  try{const child=spawn(process.execPath,[local(script),...args],{cwd:projectRoot,env:projectEnvironment(),detached:true,windowsHide:true,stdio:['ignore',out,err]});child.on('error',()=>{});child.unref();return child.pid;}
-  finally{closeSync(out);closeSync(err);}
+  const logs=openServiceLogs(name);
+  try{const child=spawn(process.execPath,[local(script),...args],{cwd:projectRoot,env:projectEnvironment(),detached:true,windowsHide:true,stdio:['ignore',logs.stdout,logs.stderr]});child.on('error',()=>panelLog('ERROR',name,'spawn-failed'));child.unref();return child.pid;}
+  finally{logs.close();}
 }
 async function until(condition,timeout){const end=Date.now()+timeout;while(Date.now()<end){if(await condition())return true;await delay(250);}return false;}
 export async function status(){
   const lock=json('data/qq-bridge.lock.json'),health=json('data/qq-health.json');
-  const [napcat,pet]=await Promise.all([portOpen(6099),petRequest('config').catch(()=>null)]);
+  const desktopConfigured=usesDesktopHost();
+  const [napcat,pet,desktop]=await Promise.all([portOpen(6099),petRequest('config').catch(()=>null),
+    desktopConfigured?new DesktopClient({timeoutMs:1200}).request('/health').catch(()=>null):null]);
   let qq=bridgeState(lock,health);
   if(qq==='starting'&&await isExpectedProcess(lock.pid,process.execPath,'scripts/qq.mjs')===false)qq='stopped';
   const account=napcat?await checkAccount().catch(()=>null):null;
@@ -45,7 +48,7 @@ export async function status(){
   const warning=account?.mismatch?account:saved?.mismatch?saved:null;
   return {qq,napcat,accountId:account?.verified?account.actual:'',expectedAccount:json('config/local.json')?.qq?.accountId,
     accountWarning:warning?('错登账号 '+warning.actual+'；'+(warning.disconnected?'已退出本项目 QQ 进程，请重新扫码。':'退出失败，请立即手动关闭 NapCat。')):'',
-    pet:pet?(desktopEnabled(pet)?'shown':'hidden'):'stopped',root:projectRoot};
+    pet:pet?(desktopEnabled(pet)?'shown':'hidden'):'stopped',desktop:desktopConfigured?(desktop?'ready':'offline'):'disabled',root:projectRoot};
 }
 async function greet(){
   const current=await status();
@@ -60,7 +63,7 @@ async function greet(){
 async function ensureNapcat(){
   if(await portOpen(6099))return;
   try{await exec(process.execPath,[local('scripts/napcat-start.mjs')],{cwd:projectRoot,env:projectEnvironment(),windowsHide:true,timeout:20000});}
-  catch{throw new Error('NapCat 未能启动，请查看 tmp 中的 NapCat 日志。');}
+  catch{throw new Error('NapCat 未能启动，请打开日志中心查看 NapCat 日志。');}
   if(!await until(()=>portOpen(6099),25000))throw new Error('NapCat 仍在启动，请稍后重试。');
 }
 async function ensureDesktopHost(){
@@ -141,10 +144,15 @@ export async function command(action,confirmed){
   }
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+  const action=process.argv[2]??'status';
+  const logAction=/^(?:greet|login|(?:qq|pet|all)-(?:start|stop)|bili-(?:login|profile|studio|space|auth|check|bind|callback))$/.test(action);
+  const started=Date.now();
+  if(logAction)panelLog('INFO',action,'started');
   try{
-    const action=process.argv[2]??'status';
     const input=action==='bili-callback'?readFileSync(0,'utf8').trim():process.argv[3];
-    console.log(JSON.stringify(await command(action,input)));
+    const result=await command(action,input);
+    if(logAction)panelLog(result.ok===false?'WARN':'INFO',action,result.ok===false?'rejected':'completed',Date.now()-started);
+    console.log(JSON.stringify(result));
   }
-  catch(error){console.log(JSON.stringify({ok:false,message:error.message}));process.exitCode=1;}
+  catch(error){if(logAction)panelLog('ERROR',action,'failed',Date.now()-started);console.log(JSON.stringify({ok:false,message:error.message}));process.exitCode=1;}
 }

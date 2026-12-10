@@ -11,7 +11,7 @@ import {parseReplyPlan,activeTime,nextWake,requestsAvatar} from '../src/core/com
 import {applyAvatar} from '../src/core/qq-avatar.ts';
 import {qqImageUrl,describeQqImages} from '../src/channels/qq-images.ts';
 import {startWakeups} from '../scripts/companion-runtime.mjs';
-import {validImageUrl,validDisplayUrl} from '../scripts/companion-stickers.mjs';
+import {chooseStickers,validImageUrl,validDisplayUrl} from '../scripts/companion-stickers.mjs';
 const policy={allowedUsers:['10002'],allowedGroups:[],requireMention:true};
 const event=id=>({post_type:'message',message_type:'private',sub_type:'friend',self_id:10001,user_id:10002,message_id:id,message:[{type:'text',data:{text:'hello '+id}}]});
 const parsed=id=>parseOneBotMessage(event(id),policy).message;
@@ -22,6 +22,30 @@ test('plans reject unknown images and malformed output; only proactive turns can
   assert.deepEqual(parseReplyPlan('{"messages":[{"text":"好呀"},{"stickerId":"known"}]}',ids).bubbles,[{text:'好呀'},{stickerId:'known'}]);
   for(const raw of ['hello','{"messages":[]}','{"messages":[{"stickerId":"https://evil.example"}]}','{"messages":[{"text":"x","stickerId":"known"}]}'])assert.throws(()=>parseReplyPlan(raw,ids));
   assert.equal(parseReplyPlan('{"messages":[]}',ids,true).bubbles.length,0);
+});
+
+test('chat reflows long clauses and supports reaction-only replies while detailed text stays intact',()=>{
+  const text='这局全靠我背锅，下一局轮到你了啊！',ids=new Set(['reaction']);
+  const messages=[{text},{stickerId:'reaction'}];
+  const plan=replyStyle=>parseReplyPlan(JSON.stringify({replyStyle,messages}),ids);
+  assert.deepEqual(plan('chat').bubbles,[{text:'这局全靠我背锅，'},{text:'下一局轮到你了啊！'},{stickerId:'reaction'}]);
+  assert.deepEqual(plan('detail').bubbles,messages);
+  assert.deepEqual(plan(undefined).bubbles,messages);
+  assert.deepEqual(parseReplyPlan('{"replyStyle":"chat","messages":[{"stickerId":"reaction"}]}',ids).bubbles,[{stickerId:'reaction'}]);
+});
+
+test('sticker variety uses delivered reactions in this conversation, including equivalent artwork',t=>{
+  const {store}=database(t);
+  const message=parsed(30);
+  store.accept(message);
+  store.savePlan(message.eventId,{bubbles:[{stickerId:'fluent_1'},{stickerId:'noto_3'}]});
+  store.bubbleState(message.eventId,0,'sent','123');
+  store.bubbleState(message.eventId,1,'uncertain');
+  const recentIds=store.recentStickerIds(message.conversationId);
+  assert.deepEqual(recentIds,new Set(['fluent_1']));
+  assert.equal(store.recentStickerIds('another-chat').size,0);
+  const catalog=[{id:'noto_1',source:'noto',name:'开心'},{id:'noto_2',source:'noto',name:'开心'}];
+  assert.equal(chooseStickers(catalog,'开心',{recentIds})[0].id,'noto_2');
 });
 
 test('avatar plans require explicit authorization and known image sources',()=>{

@@ -10,7 +10,7 @@ interface Conversation { sessionId: string; resume: boolean; id: string; eventId
 type Options = { store: QqStore; transport: Transport; policy: OneBotPolicy; accountId: string;
   generate: (conversation: Conversation, text: string) => Promise<string | ReplyPlan>;
   imageFile?: (stickerId: string) => Promise<string>; log?: (event: string) => void;
-  preserveReply?: (message: IncomingMessage) => boolean; settleMs?: number; bubbleDelayMs?: () => number; yieldToNewMessages?: boolean; statelessGeneration?: boolean };
+  preserveReply?: (message: IncomingMessage) => boolean; settleMs?: number; bubbleDelayMs?: (bubble: Bubble) => number; yieldToNewMessages?: boolean; statelessGeneration?: boolean };
 export class QqRouter {
   #options: Options;
   #running?: Promise<void>;
@@ -71,12 +71,12 @@ export class QqRouter {
       for(const item of bubbles){
         if(item.state==='sent'||item.state==='failed')continue;
         if(item.state!=='ready'){store.setState(row.event_id,'uncertain');completed=false;break;}
-        if(item.ordinal>0)await this.#pause(this.#options.bubbleDelayMs?.()??0);
+        const bubble=JSON.parse(item.payload) as Bubble;
+        if(item.ordinal>0)await this.#pause(this.#options.bubbleDelayMs?.(bubble)??0);
         if(this.#stopped || !transport.ready){store.setState(row.event_id,'ready');return;}
         if((message.expiresAt && Date.now()>=message.expiresAt) || (yieldToNewMessages && store.newerUserMessage(row))){
           store.setState(row.event_id,'superseded');completed=false;break;
         }
-        const bubble=JSON.parse(item.payload) as Bubble;
         // Image preparation happens before marking a network send as in flight.
         let imageFile: string | undefined;
         if('stickerId' in bubble){

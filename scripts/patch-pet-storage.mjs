@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectRoot } from './project-env.mjs';
+import { desktopSlingHook } from './patch-pet-interactions.mjs';
 
 export function patchPetStorage() {
   const packageRoot = join(projectRoot, '.dsh/profiles/web/node_modules/dsh-pet');
@@ -25,7 +26,7 @@ if (process.env.DSH_HOME && path.isAbsolute(process.env.DSH_HOME)) {
 `;
   const anchor = "app.setName('dsh-pet-electron-helper');";
   const original = source.includes(marker) ? source.replace(insertion, '') : source;
-  const digest = createHash('sha256').update(original).digest('hex');
+  const digest = createHash('sha256').update(original.replace(desktopSlingHook, '')).digest('hex');
   if (digest !== '82446ade7388da6d09a1de655156ebd458657844dbffa3df22ed235672774ab0') {
     throw new Error('Upstream helper changed. Review it before applying the storage patch.');
   }
